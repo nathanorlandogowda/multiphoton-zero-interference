@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture},
+  pdfauthor={Nathan Orlando Gowda}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+
+\title{\textbf{Exact Destructive Interference of Pairwise Distinguishable Photons:\\Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture}}
+
+\author{Nathan Orlando Gowda\thanks{Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran, Sumedang, Indonesia. Email: \texttt{nathan25002@mail.unpad.ac.id}. ORCID: \href{https://orcid.org/0009-0008-6953-8905}{0009-0008-6953-8905}.}}
+
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the partial-indistinguishability theory of multiphoton linear-optical scattering, Shchesnovich [\emph{Phys.\ Rev.\ A} \textbf{91}, 013844 (2015)] formulated the \emph{zero-probability conjecture}: that any non-classical zero output probability ($P = 0$) must arise from exact amplitude cancellation among a subset of completely indistinguishable photons (Assertion~1), and must remain identically zero when the partial-distinguishability overlaps between non-identical photons are varied (Assertion~2). We resolve this conjecture completely for all photon numbers $N$, all internal Hilbert-space dimensions $d = \dim\operatorname{span}\{\ket{\phi_1},\dots,\ket{\phi_N}\}$, and all single-photon or bunched output configurations $\vec{m}$, establishing a sharp dichotomy governed by the \emph{internal corank} $\kappa = N - d$:
+\begin{enumerate}
+  \item \textbf{Universal Corank-$1$ Impossibility ($\kappa \le 1$, all $N \ge 3$):} Whenever $\kappa \le 1$ and no two photons are completely indistinguishable ($|\braket{\phi_a}{\phi_b}| < 1$ for all $a \neq b$), exact zero output probability is impossible unless the classical distinguishable probability vanishes ($P_{\mathrm{cl}} = 0$). Our proof applies to every $M$-port unitary $U \in U(M)$, every zero-entry pattern, and every single-photon or bunched output configuration $\vec{m}$, unconditionally proving Shchesnovich's conjecture for all $N \le 3$.
+  \item \textbf{Exact Double-Singlet Refutation at the Sharp Threshold ($\kappa = 2$, $N = 4$, $d = 2$):} At $N = 4$ photons in $\C^2$ (e.g., optical polarization), Shchesnovich's conjecture fails in \emph{both} assertions. A three-beamsplitter real orthogonal interferometer $U(\gamma) \in O(4) \subset U(4)$ collapses the four-photon coincidence state onto the double-singlet state $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with amplitude controlled by the projective cross-ratio of the four qubit states: $P = 0$ if and only if $\cot^2\gamma = \CR(\phi_1,\phi_2,\phi_3,\phi_4)$. Explicitly, for $\cos\gamma = 3/5$, $\sin\gamma = 4/5$ and linear polarization slopes $r = (0, 4, 1, -3)$, all six pairwise overlaps satisfy $0 < |\braket{\phi_a}{\phi_b}|^2 < 1$, yet $P(U, J) = 0$ identically while $P_{\mathrm{cl}}(U) = 337/2500 = 0.1348 > 0$. Perturbing $\ket{\phi_1} \propto (1, t)$ gives $P(t) = 441\,t^2 / [53125(1+t^2)] > 0$ for every $t \neq 0$, refuting Assertion~2 as well, and making any single pair of photons identical strictly \emph{increases} $P$ from $0$ to a positive value (an \emph{anti-HOM paradox}).
+  \item \textbf{Complete $(N, d)$ Phase Diagram, Complex Cross-Ratios, and Mixed States:} A minimal $5$-port unitary dilation realizes $P = 0$ for arbitrary non-coplanar Bloch-sphere quadruples, direct sums and an irreducible $2m$-photon $m$-singlet orthogonal family realize non-classical zeros for every $(N, d)$ with $N \ge 4$ and $2 \le d \le N - 2$, and spectral decomposition yields an exact mixed-state characterization.
+\end{enumerate}
+All proofs are elementary and self-contained; the core algebraic identities, corank-$1$ contradiction, $16$-component double-singlet collapse, and rational witness are additionally certified in Lean~4 and verified independently in Python/SymPy.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Multiphoton quantum interference in linear optical networks lies at the heart of photonic quantum information processing, Boson Sampling~\cite{AaronsonArkhipov2013}, and multiparticle suppression laws generalizing the two-photon Hong--Ou--Mandel (HOM) effect~\cite{HongOuMandel1987,Tichy2010,Mayer2011,Dittel2018PRL,Dittel2018PRA,BezerraShchesnovich2023}. In the two-photon HOM interferometer, a strictly zero coincidence probability occurs if and only if the two photons are completely indistinguishable in their internal degrees of freedom (polarization, arrival time, frequency spectrum). When $N \ge 3$ photons propagate through an $M$-port unitary interferometer $U \in U(M)$, however, partial distinguishability gives rise to rich many-body interference phenomena governed by the Gram matrix $J_{ab} = \braket{\phi_a}{\phi_b}$ of internal states~\cite{Shchesnovich2015PRA,Shchesnovich2015Trace,Shchesnovich2016PRL,Munzberg2021}.
+
+Consider $N$ single photons entering distinct input ports $1, \dots, N$ of an $M$-port linear optical interferometer $U \in U(M)$ ($M \ge N$), with pure normalized internal states $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$. Let $\vec{m} = (m_1, \dots, m_M) \in \Z_{\ge 0}^M$ with $\sum_{\ell=1}^M m_\ell = N$ specify an output mode occupancy configuration, and let $\ell_1 \le \dots \le \ell_N$ list the occupied output ports with multiplicities $m_\ell$. Denoting the relevant $N \times N$ scattering submatrix by $A_{k, j} = U_{\ell_k, j}$ ($1 \le k, j \le N$), the unnormalized output internal state in $\bigotimes_{\ell=1}^M \Sym^{m_\ell}(\Hilb_{\mathrm{int}})$ (identified with the symmetric subspace of $\Hilb_{\mathrm{int}}^{\otimes N}$ under permutations within identical output modes) is
+\begin{equation}\label{eq:psi_out}
+\ket{\Psi_{\vec{m}}(A, \vec{\phi})}
+= \frac{1}{\sqrt{\mu(\vec{m})}} \sum_{\sigma \in S_N} \left(\prod_{k=1}^N A_{k, \sigma(k)}\right) \ket{\phi_{\sigma(1)}} \otimes \dots \otimes \ket{\phi_{\sigma(N)}},
+\end{equation}
+where $\mu(\vec{m}) = \prod_{\ell=1}^M m_\ell!$. The corresponding output probability is $P(\vec{m}) = \|\ket{\Psi_{\vec{m}}}\|^2$, which expands in terms of the distinguishability Gram matrix $J_{ab} = \braket{\phi_a}{\phi_b}$ as Shchesnovich's fundamental formula~\cite[Eqs.~(9),~(59)]{Shchesnovich2015PRA}:
+\begin{equation}\label{eq:prob_gram}
+P(\vec{m}) = \frac{1}{\mu(\vec{m})} \sum_{\sigma, \tau \in S_N} \left(\prod_{k=1}^N A_{k, \sigma(k)} A_{k, \tau(k)}^* \, J_{\sigma(k), \tau(k)}\right).
+\end{equation}
+Two benchmark probabilities are special cases of~\eqref{eq:prob_gram}: for completely indistinguishable photons ($J_{ab} \equiv 1$), $P_{\mathrm{ind}}(\vec{m}) = \frac{1}{\mu(\vec{m})}|\per(A)|^2$; for completely distinguishable (classical) photons ($J = I_N$),
+\begin{equation}\label{eq:p_cl}
+P_{\mathrm{cl}}(\vec{m}) = \frac{1}{\mu(\vec{m})} \sum_{\sigma \in S_N} \prod_{k=1}^N |A_{k, \sigma(k)}|^2 = \frac{1}{\mu(\vec{m})} \per(|A|^2),
+\end{equation}
+where $(|A|^2)_{k,j} = |A_{k,j}|^2$. Obviously $P_{\mathrm{cl}}(\vec{m}) = 0$ implies $P(\vec{m}) = 0$ trivially (no classical scattering path exists). A \emph{non-classical zero} (exact destructive interference) is an event with $P(\vec{m}) = 0$ and $P_{\mathrm{cl}}(\vec{m}) > 0$.
+
+In his foundational formulation of partial-indistinguishability theory~\cite[Section~III.C.2, p.~13]{Shchesnovich2015PRA}, Shchesnovich proved that if the internal states $\ket{\phi_1}, \dots, \ket{\phi_N}$ partition into $Q$ groups of identical photons whose distinct group states are linearly independent, then every non-classical zero arises solely from exact cancellation within completely indistinguishable groups and is insensitive to the overlaps between distinct groups. He further analyzed $N = 3$ photons with linearly dependent states $\ket{\phi_3} = c_1 \ket{\phi_1} + c_2 \ket{\phi_2}$ ($c_1, c_2 \neq 0$) in a single-photon output configuration (under non-vanishing diagonal entries) and ruled out exact cancellation there. Generalizing from these results, he formulated the following conjecture:
+
+\begin{quote}
+\textbf{Zero-Probability Conjecture (Shchesnovich~\cite[p.~13]{Shchesnovich2015PRA}):}
+\emph{For an arbitrary multiphoton input with (pure or mixed) internal states and an arbitrary unitary network, (Assertion~1) the condition for an exact zero output probability of an output configuration is an exact cancellation of path amplitudes of completely indistinguishable photons (generally, a subset of all input photons); and (Assertion~2) in such cases the output probability remains equal to zero when the degree of distinguishability between only partially indistinguishable photons is changed.}
+\end{quote}
+
+Subsequent experimental and theoretical studies confirmed that symmetric subsets of completely indistinguishable photons can indeed enforce totally destructive interference despite partial or full distinguishability among other subsets~\cite{Munzberg2021}, consistent with Assertion~1. However, the conjecture itself—whether exact destructive interference can occur with \emph{no} completely indistinguishable pair whatsoever, and whether it can depend sensitively on partial-distinguishability overlaps—has remained open.
+
+In this paper we settle Shchesnovich's zero-probability conjecture completely. For pure internal states $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$, define the \emph{internal rank} $d := \dim\operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\}$ and the \emph{internal corank} $\kappa := N - d$. We say that the photons are \emph{pairwise distinguishable} (no completely indistinguishable pair) if $|\braket{\phi_a}{\phi_b}| < 1$ for all $1 \le a < b \le N$. Our main results establish an exact phase transition at $\kappa = 2$ (Table~\ref{tab:phase}):
+
+\begin{itemize}
+  \item \textbf{Necessary condition (Proposition~\ref{prop:per_zero}):} For all $N \ge 2$ and all output configurations $\vec{m}$, any pure-state zero $P(A, \vec{\phi}; \vec{m}) = 0$ implies $\per(A) = 0$.
+  \item \textbf{Universal Corank-$1$ Impossibility (Theorem~\ref{thm:corank1} and Corollary~\ref{cor:n3}):} For every $N \ge 3$, every $M \ge N$, every unitary $U \in U(M)$, and every single-photon or bunched output $\vec{m}$, if $\kappa \le 1$ and the photons are pairwise distinguishable, then $P(\vec{m}) = 0$ if and only if $P_{\mathrm{cl}}(\vec{m}) = 0$. In particular, Shchesnovich's conjecture holds unconditionally for all $N \le 3$ without any assumption on zero entries or output bunching.
+  \item \textbf{Exact $4$-Photon Refutation via Double-Singlet Collapse (Theorems~\ref{thm:double_singlet} and~\ref{thm:witness}):} At the sharp threshold $N = 4$, $d = 2$ ($\kappa = 2$), a three-beamsplitter $4 \times 4$ orthogonal interferometer $U(\gamma) \in O(4)$ collapses the coincidence state onto $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with vanishing condition $\cot^2\gamma = \CR(\phi_1, \phi_2, \phi_3, \phi_4)$. Every four-tuple of pairwise distinguishable qubit states lying on a circle of the Bloch sphere (in particular, any four distinct linear polarizations) achieves $P = 0$ with $P_{\mathrm{cl}} \ge 1/8 > 0$, refuting both Assertion~1 and Assertion~2 and exhibiting an \emph{anti-HOM paradox} in which making any pair of photons identical destroys the zero.
+  \item \textbf{Complex Cross-Ratios, General $(N, d)$, and Mixed States (Theorems~\ref{thm:5port} and~\ref{thm:all_nd}, Proposition~\ref{prop:mixed}):} Arbitrary non-coplanar Bloch-sphere quadruples achieve $P = 0$ in a minimal $5$-port unitary $U_5 \in U(5)$; every pair $(N, d)$ with $N \ge 4$ and $2 \le d \le N - 2$ ($\kappa \ge 2$) admits an exact $N$-port orthogonal counterexample (including an irreducible $2m$-photon $m$-singlet orthogonal family for all even $N = 2m \ge 4$); and mixed-state zeros are characterized exactly via support tuples.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete phase diagram of non-classical zero output probabilities ($P = 0$, $P_{\mathrm{cl}} > 0$) for $N$ pairwise distinguishable pure-state photons ($|\braket{\phi_a}{\phi_b}| < 1$ for all $a \neq b$) of internal rank $d = \dim\operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\}$ and corank $\kappa = N - d$.}
+\label{tab:phase}
+\vspace{0.4em}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Corank $\kappa$ & Non-classical zero? & Reference \\
+\midrule
+$d = 1$ ($N \ge 2$) & $N - 1$ & N/A (identical photons) & Classical HOM / suppression \\
+$d = N$ ($N \ge 2$) & $0$ & \textbf{No} (all $U$, all $\vec{m}$) & Shchesnovich~\cite{Shchesnovich2015PRA} \\
+$d = N - 1$ ($N \ge 3$) & $1$ & \textbf{No} (all $U$, all $\vec{m}$) & Thm.~\ref{thm:corank1} (Cor.~\ref{cor:n3}: $N \le 3$) \\
+$2 \le d \le N - 2$ ($N \ge 4$) & $\ge 2$ & \textbf{Yes} (exact $U \in O(N)$) & Thms.~\ref{thm:double_singlet}--\ref{thm:all_nd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Necessary Condition and Universal Corank-\texorpdfstring{$1$}{1} Impossibility}
+
+We first record a short universal obstruction valid for every photon number and every output occupancy pattern.
+
+\begin{proposition}[Hyperplane-Avoidance Necessary Condition]\label{prop:per_zero}
+Let $N \ge 2$, let $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$ be arbitrary nonzero pure internal states, and let $A \in \C^{N \times N}$ be the scattering submatrix of any output configuration $\vec{m}$. If $P(\vec{m}) = 0$, then $\per(A) = 0$ (i.e., the completely indistinguishable amplitude vanishes as well).
+\end{proposition}
+
+\begin{proof}
+Let $V = \operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\} \subseteq \Hilb_{\mathrm{int}}$. Each orthogonal complement $V \cap \ket{\phi_j}^\perp$ is a proper linear subspace of $V$ because $\ket{\phi_j} \neq 0$. Since $\C$ is infinite, $V$ cannot be covered by a finite union of proper subspaces, so there exists $\ket{\chi} \in V$ with $\braket{\chi}{\phi_j} \neq 0$ for all $j = 1, \dots, N$. Because $P(\vec{m}) = \|\ket{\Psi_{\vec{m}}}\|^2 = 0$, we have $\ket{\Psi_{\vec{m}}} = 0$. Taking the inner product with $\ket{\chi}^{\otimes N}$ in~\eqref{eq:psi_out} yields
+\[
+0 = \sqrt{\mu(\vec{m})}\,\bra{\chi}^{\otimes N}\Psi_{\vec{m}}\rangle
+= \sum_{\sigma \in S_N} \left(\prod_{k=1}^N A_{k, \sigma(k)} \braket{\chi}{\phi_{\sigma(k)}}\right)
+= \left(\prod_{j=1}^N \braket{\chi}{\phi_j}\right) \per(A).
+\]
+Dividing by the nonzero product $\prod_{j=1}^N \braket{\chi}{\phi_j}$ gives $\per(A) = 0$.
+\end{proof}
+
+We next note a basic structural invariance: for any invertible linear operator $L \in \mathrm{GL}(V)$ acting on $V = \operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\}$, the induced tensor operator $L^{\otimes N}$ is invertible on $V^{\otimes N}$ and commutes with all mode-slot permutations, hence preserves the symmetric subspace $\bigotimes_{\ell} \Sym^{m_\ell}(V)$. Consequently,
+\begin{equation}\label{eq:gl_invariance}
+\ket{\Psi_{\vec{m}}(A, \vec{\phi})} = 0 \iff \ket{\Psi_{\vec{m}}(A, L\vec{\phi})} = 0.
+\end{equation}
+This linear invariance eliminates all metric/overlap parameters in the corank-$1$ regime and yields a short, completely general proof of impossibility.
+
+\begin{theorem}[Universal Corank-$1$ Impossibility]\label{thm:corank1}
+Let $N \ge 3$, let $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$ be pure internal states with internal rank $d = \dim\operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\} = N - 1$ (corank $\kappa = 1$) such that no two states are collinear ($|\braket{\phi_a}{\phi_b}| < 1$ for all $1 \le a < b \le N$). Let $U \in U(M)$ ($M \ge N$) be an arbitrary unitary matrix and $\vec{m} = (m_1, \dots, m_M)$ be any output configuration ($\sum_\ell m_\ell = N$, single-photon or bunched). Then
+\[
+P(\vec{m}) = 0 \iff P_{\mathrm{cl}}(\vec{m}) = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+The implication $P_{\mathrm{cl}}(\vec{m}) = 0 \implies P(\vec{m}) = 0$ is immediate since every summand in~\eqref{eq:psi_out} vanishes. Conversely, suppose for contradiction that $P(\vec{m}) = 0$ while $P_{\mathrm{cl}}(\vec{m}) > 0$.
+
+Since $\dim V = N - 1$, after relabeling the $N$ input photons (which permutes columns of $U$), we may assume $\{\ket{\phi_1}, \dots, \ket{\phi_{N-1}}\}$ is a basis of $V$, and write the unique linear dependence as $\ket{\phi_N} = \sum_{j=1}^{N-1} c_j \ket{\phi_j}$. Let $S = \{j \in \{1, \dots, N-1\} : c_j \neq 0\}$ be the support of this dependence. Because $\ket{\phi_N} \neq 0$ and no two states are collinear, we have $|S| \ge 2$; relabeling $\{1, \dots, N-1\}$ if necessary, we may assume $1, 2 \in S$. Applying the unique $L \in \mathrm{GL}(V)$ defined by $L\ket{\phi_j} = c_j^{-1} e_j$ for $j \in S$ and $L\ket{\phi_j} = e_j$ for $j \notin S$ (where $\{e_1, \dots, e_{N-1}\}$ is the standard basis of $\C^{N-1}$), invariance~\eqref{eq:gl_invariance} replaces the internal states with the canonical form
+\[
+\ket{\tilde{\phi}_j} = e_j \quad (1 \le j \le N-1), \qquad \ket{\tilde{\phi}_N} = \sum_{j \in S} e_j, \qquad \{1, 2\} \subseteq S.
+\]
+
+Write each distinct occupied output mode $\ell \in \{1, \dots, M\}$ with multiplicity $m_\ell \ge 1$. In the bosonic Fock basis of $\bigotimes_{\ell=1}^M \Sym^{m_\ell}(\C^{N-1})$, basis elements are indexed by tuples of multisets $\mathcal{B} = (B_1, \dots, B_M)$ where each $B_\ell$ is a multiset of size $m_\ell$ drawn from $\{1, \dots, N-1\}$. Let $\mathcal{A}(\vec{m})$ denote the set of all maps $\pi : \{1, \dots, N\} \to \{1, \dots, M\}$ satisfying $|\pi^{-1}(\ell)| = m_\ell$ for all $\ell$. Up to the nonzero factor $\sqrt{\mu(\vec{m})}$, equation~\eqref{eq:psi_out} reads
+\[
+0 = \sum_{\pi \in \mathcal{A}(\vec{m})} \left(\prod_{k=1}^N U_{\pi(k), k}\right) \bigotimes_{\ell=1}^M \left(\bigodot_{k \in \pi^{-1}(\ell)} \ket{\tilde{\phi}_k}\right).
+\]
+Since $P_{\mathrm{cl}}(\vec{m}) > 0$, there exists a map $\pi \in \mathcal{A}(\vec{m})$ such that
+\[
+U_{\pi(k), k} \neq 0 \qquad \text{for all } k = 1, \dots, N.
+\]
+Denote $\ell_1 := \pi(1)$, $\ell_2 := \pi(2)$, and $\ell_0 := \pi(N)$. Let $C_{\mathrm{rest}} := \prod_{r \notin \{1, 2, N\}} U_{\pi(r), r} \neq 0$.
+
+Notice a key rigidity property of any multiset tuple $\mathcal{B}$ in which one index $j \in \{1, 2\}$ occurs with total multiplicity $2$ across all modes, and every other index $r \in \{1, \dots, N-1\} \setminus \{j\}$ occurs with total multiplicity $1$ (namely, each $r \notin \{1, 2, N\}$ appears in mode $\pi(r)$): because photon $j$ can supply only one copy of $e_j$, the second copy of $e_j$ \emph{must} come from the $e_j$-component of $\ket{\tilde{\phi}_N}$. This forces every photon $r \notin \{1, 2, N\}$ to supply the unique copy of $e_r$, so every contributing assignment $\sigma \in \mathcal{A}(\vec{m})$ must satisfy $\sigma(r) = \pi(r)$ for all $r \notin \{1, 2, N\}$. Thus only the placement of photons $\{1, 2, N\}$ into the three mode slots $(\ell_1, \ell_2, \ell_0)$ can vary. We split into three exhaustive cases:
+
+\medskip
+\noindent\textbf{Case 1: $\ell_1 = \ell_0$ (or symmetrically $\ell_2 = \ell_0$).}
+Choose the multiset tuple $\mathcal{B}$ obtained from $\pi$ by taking $e_1$ from photon $1$, $e_1$ from photon $N$ (both in mode $\ell_0$), and $e_r$ in mode $\pi(r)$ for all $r \notin \{1, N\}$. To place both copies of $e_1$ into mode $\ell_0$, an assignment $\sigma \in \mathcal{A}(\vec{m})$ must satisfy $\sigma(1) = \sigma(N) = \ell_0$ and $\sigma(r) = \pi(r)$ for all $r \notin \{1, N\}$, i.e., $\sigma = \pi$ is the \emph{unique} contributing assignment! Its coefficient in the multiset basis is $\prod_{k=1}^N U_{\pi(k), k} \neq 0$, contradicting $\ket{\Psi_{\vec{m}}} = 0$.
+
+\medskip
+\noindent\textbf{Case 2: $\ell_1 = \ell_2 \neq \ell_0$.}
+Consider first the multiset tuple with $e_1, e_2$ in mode $\ell_1$ and $e_1$ in mode $\ell_0$ (all other $r$ in $\pi(r)$). Exactly two assignments contribute: $(\sigma(1), \sigma(2), \sigma(N)) = (\ell_1, \ell_1, \ell_0)$ and $(\ell_0, \ell_1, \ell_1)$. Factoring out $C_{\mathrm{rest}} U_{\ell_1, 2} \neq 0$ gives
+\begin{equation}\label{eq:case2_1}
+U_{\ell_1, 1} U_{\ell_0, N} + U_{\ell_1, N} U_{\ell_0, 1} = 0.
+\end{equation}
+Symmetrically, placing $e_1, e_2$ in mode $\ell_1$ and $e_2$ in mode $\ell_0$ gives
+\begin{equation}\label{eq:case2_2}
+U_{\ell_1, 2} U_{\ell_0, N} + U_{\ell_1, N} U_{\ell_0, 2} = 0.
+\end{equation}
+Since $U_{\ell_1, 1}, U_{\ell_1, 2}, U_{\ell_0, N} \neq 0$, equations~\eqref{eq:case2_1}--\eqref{eq:case2_2} force $U_{\ell_1, N} \neq 0$ and $U_{\ell_0, 2} \neq 0$. Now choose the multiset tuple placing two copies of $e_1$ in mode $\ell_1$ and one copy of $e_2$ in mode $\ell_0$ (all other $r$ in $\pi(r)$). The \emph{unique} contributing assignment is $(\sigma(1), \sigma(2), \sigma(N)) = (\ell_1, \ell_0, \ell_1)$, whose coefficient is $C_{\mathrm{rest}} U_{\ell_1, 1} U_{\ell_0, 2} U_{\ell_1, N} \neq 0$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 3: $\ell_1, \ell_2, \ell_0$ are pairwise distinct.}
+Write $a_{p, q} := U_{\ell_p, q}$ for $p \in \{1, 2, 0\}$ and $q \in \{1, 2, N\}$, so $a_{1,1}, a_{2,2}, a_{0,N} \neq 0$. Extracting the coefficients of five specific multiset tuples (each keeping all $r \notin \{1, 2, N\}$ in $\pi(r)$ and factoring out $C_{\mathrm{rest}} \neq 0$) yields five exact two-term equations:
+\begin{enumerate}
+  \item $e_1$ at $\{\ell_1, \ell_0\}$ and $e_2$ at $\ell_2$:
+  \begin{equation}\label{eq:c3_1}
+  a_{2,2}(a_{1,1} a_{0,N} + a_{1,N} a_{0,1}) = 0 \implies a_{1,1} a_{0,N} + a_{1,N} a_{0,1} = 0.
+  \end{equation}
+  \item $e_2$ at $\{\ell_2, \ell_0\}$ and $e_1$ at $\ell_1$:
+  \begin{equation}\label{eq:c3_2}
+  a_{1,1}(a_{2,2} a_{0,N} + a_{2,N} a_{0,2}) = 0 \implies a_{2,2} a_{0,N} + a_{2,N} a_{0,2} = 0.
+  \end{equation}
+  \item $e_2$ at $\{\ell_1, \ell_2\}$ and $e_1$ at $\ell_0$:
+  \begin{equation}\label{eq:c3_3}
+  a_{0,1}(a_{1,2} a_{2,N} + a_{1,N} a_{2,2}) = 0.
+  \end{equation}
+  \item $e_1$ at $\{\ell_1, \ell_2\}$ and $e_2$ at $\ell_0$:
+  \begin{equation}\label{eq:c3_4}
+  a_{0,2}(a_{2,1} a_{1,N} + a_{2,N} a_{1,1}) = 0.
+  \end{equation}
+  \item $e_1$ at $\{\ell_2, \ell_0\}$ and $e_2$ at $\ell_1$:
+  \begin{equation}\label{eq:c3_5}
+  a_{1,2}(a_{2,1} a_{0,N} + a_{2,N} a_{0,1}) = 0.
+  \end{equation}
+\end{enumerate}
+From~\eqref{eq:c3_1} and~\eqref{eq:c3_2} together with $a_{1,1}, a_{2,2}, a_{0,N} \neq 0$, we immediately obtain $a_{1,N}, a_{0,1}, a_{2,N}, a_{0,2} \neq 0$. Dividing~\eqref{eq:c3_3} by $a_{0,1} \neq 0$ gives $a_{1,2} a_{2,N} = -a_{1,N} a_{2,2} \neq 0$, hence $a_{1,2} \neq 0$. Dividing~\eqref{eq:c3_4} by $a_{0,2} \neq 0$ and~\eqref{eq:c3_5} by $a_{1,2} \neq 0$ yields
+\[
+a_{2,1} a_{1,N} + a_{2,N} a_{1,1} = 0, \qquad a_{2,1} a_{0,N} + a_{2,N} a_{0,1} = 0.
+\]
+Taking the linear combination $a_{1,N}\cdot(\text{second}) - a_{0,N}\cdot(\text{first}) - a_{2,N}\cdot\eqref{eq:c3_1}$ cancels all $a_{2,1}$ and $a_{0,1}$ terms identically and produces
+\[
+-2\, a_{2,N} a_{1,1} a_{0,N} = 0,
+\]
+contradicting $a_{2,N}, a_{1,1}, a_{0,N} \neq 0$ in $\C$.
+\end{proof}
+
+\begin{corollary}[Unconditional Resolution for $N \le 3$]\label{cor:n3}
+Shchesnovich's zero-probability conjecture holds unconditionally for all $N \le 3$ pure-state photons, all unitary networks $U \in U(M)$, all zero-entry patterns, and all single-photon or bunched output configurations $\vec{m}$.
+\end{corollary}
+
+\begin{proof}
+For $N = 2$, pairwise distinct states have $d = 2$ ($\kappa = 0$), which is impossible by~\cite{Shchesnovich2015PRA} (standard HOM). For $N = 3$, pairwise non-collinear states have internal rank $d \in \{2, 3\}$ ($\kappa \in \{0, 1\}$): if $d = 3$, the permuted tensor products are linearly independent and $P(\vec{m}) = 0 \implies P_{\mathrm{cl}}(\vec{m}) = 0$; if $d = 2$, Theorem~\ref{thm:corank1} yields $P(\vec{m}) = 0 \implies P_{\mathrm{cl}}(\vec{m}) = 0$. (If a pair is collinear, say $\ket{\phi_1} = \ket{\phi_2}$ while $\ket{\phi_3}$ is linearly independent, the group-factorization theorem of~\cite[Section~III.C.1]{Shchesnovich2015PRA} shows that any zero arises solely from cancellation between the indistinguishable pair $\{1, 2\}$ and is independent of $\braket{\phi_1}{\phi_3}$.)
+\end{proof}
+
+\begin{remark}
+In~\cite[Eqs.~(80)--(83)]{Shchesnovich2015PRA}, the $N = 3, d = 2$ single-photon case was analyzed assuming non-vanishing diagonal entries $\hat{U}_{ii} \neq 0$ and dividing by them. Theorem~\ref{thm:corank1} removes all non-zero-entry assumptions, extends the result to arbitrary bunched outputs $\vec{m}$, and generalizes it to every $N \ge 3$ at corank $1$.
+\end{remark}
+
+\section{Exact Double-Singlet Collapse and Refutation at \texorpdfstring{$N = 4$, $d = 2$}{N = 4, d = 2}}
+
+The obstruction in Theorem~\ref{thm:corank1} breaks down abruptly at corank $\kappa = 2$, whose minimal realization is $N = 4$ photons in a two-dimensional internal space $\Hilb_{\mathrm{int}} = \C^2$ (such as optical polarization).
+
+\begin{theorem}[Double-Singlet Collapse and Projective Cross-Ratio Law]\label{thm:double_singlet}
+Let $a_1, a_2, a_3, b_1, b_3, b_4 \in \C$, and consider the $4 \times 4$ linear-optical scattering matrix
+\begin{equation}\label{eq:matA}
+A = \begin{pmatrix}
+-a_1 & a_2 & -a_3 & 0 \\
+\phantom{-}a_1 & a_2 & \phantom{-}a_3 & 0 \\
+\phantom{-}b_1 & 0 & \phantom{-}b_3 & -b_4 \\
+\phantom{-}b_1 & 0 & \phantom{-}b_3 & \phantom{-}b_4
+\end{pmatrix}.
+\end{equation}
+For any four internal states $\ket{\phi_k} = u_k \ket{0} + v_k \ket{1} \in \C^2$ ($k = 1, 2, 3, 4$), define the $2 \times 2$ determinant $\det(\phi_p, \phi_q) := u_p v_q - v_p u_q$ and the unnormalized antisymmetric singlet $\ket{\Psi^-} := \ket{01} - \ket{10} \in \C^2 \otimes \C^2$. Then the four-photon single-mode coincidence state~\eqref{eq:psi_out} (for $\vec{m} = (1, 1, 1, 1)$) collapses identically to
+\begin{equation}\label{eq:double_singlet}
+\begin{aligned}
+\ket{\Psi_{(1,1,1,1)}(A, \vec{\phi})}
+&= a_2 b_4 \Bigl( a_1 b_3 \det(\phi_2, \phi_1)\det(\phi_3, \phi_4) \\
+&\qquad\qquad + a_3 b_1 \det(\phi_2, \phi_3)\det(\phi_1, \phi_4) \Bigr)\, \ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}.
+\end{aligned}
+\end{equation}
+Consequently, when $a_2, b_4 \neq 0$ and the four states are pairwise non-collinear ($\det(\phi_p, \phi_q) \neq 0$ for all $p \neq q$), the coincidence probability vanishes identically if and only if
+\begin{equation}\label{eq:cross_ratio_law}
+\frac{a_1 b_3}{a_3 b_1} = -\CR(\phi_1, \phi_2, \phi_3, \phi_4)
+:= -\frac{\det(\phi_2, \phi_3)\det(\phi_1, \phi_4)}{\det(\phi_2, \phi_1)\det(\phi_3, \phi_4)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $A_{3,2} = A_{4,2} = 0$ and $A_{1,4} = A_{2,4} = 0$, photon~$2$ can exit only in modes $\{1, 2\}$ and photon~$4$ can exit only in modes $\{3, 4\}$. Therefore, in any non-vanishing permutation $\sigma \in S_4$ of~\eqref{eq:psi_out}, one of the photons $\{1, 3\}$—call it $j$—exits in $\{1, 2\}$ paired with photon~$2$, while the other photon $k \in \{1, 3\} \setminus \{j\}$ exits in $\{3, 4\}$ paired with photon~$4$.
+
+For a fixed choice $(j, k) \in \{(1, 3), (3, 1)\}$, summing over the two orderings of $\{2, j\}$ in output ports $(1, 2)$ yields
+\[
+A_{1, 2} A_{2, j}\,\ket{\phi_2}\otimes\ket{\phi_j} + A_{1, j} A_{2, 2}\,\ket{\phi_j}\otimes\ket{\phi_2}
+= a_2 a_j \bigl(\ket{\phi_2}\otimes\ket{\phi_j} - \ket{\phi_j}\otimes\ket{\phi_2}\bigr)
+= a_2 a_j \det(\phi_2, \phi_j)\,\ket{\Psi^-}_{12},
+\]
+since for any $\ket{\phi_p}, \ket{\phi_q} \in \C^2$, $\ket{\phi_p}\otimes\ket{\phi_q} - \ket{\phi_q}\otimes\ket{\phi_p} = (u_p v_q - v_p u_q)(\ket{01} - \ket{10}) = \det(\phi_p, \phi_q)\ket{\Psi^-}$. Independently, summing over the two orderings of $\{k, 4\}$ in output ports $(3, 4)$ yields
+\[
+A_{3, k} A_{4, 4}\,\ket{\phi_k}\otimes\ket{\phi_4} + A_{3, 4} A_{4, k}\,\ket{\phi_4}\otimes\ket{\phi_k}
+= b_k b_4 \bigl(\ket{\phi_k}\otimes\ket{\phi_4} - \ket{\phi_4}\otimes\ket{\phi_k}\bigr)
+= b_k b_4 \det(\phi_k, \phi_4)\,\ket{\Psi^-}_{34}.
+\]
+Multiplying the two independent port-pair factors and summing over $(j, k) = (1, 3)$ and $(j, k) = (3, 1)$ gives~\eqref{eq:double_singlet} directly. Since $\|\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}\|^2 = 4 \neq 0$, the output state vanishes if and only if the scalar prefactor in~\eqref{eq:double_singlet} vanishes, which rearranges to~\eqref{eq:cross_ratio_law}.
+\end{proof}
+
+Notice that the projective cross-ratio $\CR(\phi_1, \phi_2, \phi_3, \phi_4)$ in~\eqref{eq:cross_ratio_law} is invariant under independent nonzero rescalings of each $\ket{\phi_k}$ and under the entire M\"obius group $\mathrm{PGL}(2, \C)$ acting on the Bloch sphere $\mathbb{CP}^1$. Moreover, $\CR(\phi_1, \phi_2, \phi_3, \phi_4) \in \R \setminus \{0, 1\}$ if and only if the four states lie on a common circle on the Bloch sphere (for instance, any four distinct linear polarizations); permuting the input labels if needed, we may always achieve $\CR(\phi_1, \phi_2, \phi_3, \phi_4) > 0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
+  % Input rails
+  \foreach \y/\lbl in {3/{Port 2: $\ket{\phi_2}$}, 2/{Port 1: $\ket{\phi_1}$}, 1/{Port 3: $\ket{\phi_3}$}, 0/{Port 4: $\ket{\phi_4}$}} {
+    \draw[thick] (0, \y) -- (8.4, \y);
+    \node[anchor=east] at (-0.1, \y) {\lbl};
+  }
+  % Output labels
+  \node[anchor=west] at (8.5, 3) {Out 1};
+  \node[anchor=west] at (8.5, 2) {Out 2};
+  \node[anchor=west] at (8.5, 1) {Out 3};
+  \node[anchor=west] at (8.5, 0) {Out 4};
+
+  % First beamsplitter R(gamma) between ports 1 (y=2) and 3 (y=1)
+  \fill[blue!10, draw=blue!60!black, thick, rounded corners=3pt] (1.6, 0.65) rectangle (3.5, 2.35);
+  \node[align=center, blue!60!black] at (2.55, 1.5) {$\mathrm{BS}(\gamma)$\\$\begin{pmatrix}\cos\gamma & -\sin\gamma \\ \sin\gamma & \cos\gamma\end{pmatrix}$};
+
+  % Second layer: two 50:50 beamsplitters
+  \fill[teal!10, draw=teal!60!black, thick, rounded corners=3pt] (5.0, 1.65) rectangle (7.0, 3.35);
+  \node[align=center, teal!60!black] at (6.0, 2.5) {$50\!:\!50\ \mathrm{BS}_{12}$\\$\to \ket{\Psi^-}_{12}$};
+
+  \fill[teal!10, draw=teal!60!black, thick, rounded corners=3pt] (5.0, -0.35) rectangle (7.0, 1.35);
+  \node[align=center, teal!60!black] at (6.0, 0.5) {$50\!:\!50\ \mathrm{BS}_{34}$\\$\to \ket{\Psi^-}_{34}$};
+\end{tikzpicture}
+\caption{Three-beamsplitter optical realization of the $4 \times 4$ real orthogonal interferometer $U(\gamma) \in O(4)$ in~\eqref{eq:U_gamma} (zero ancilla ports). A variable beamsplitter $\mathrm{BS}(\gamma)$ mixes signal photons $1$ and $3$, after which two balanced $50\!:\!50$ beamsplitters pair them with reference photons $2$ and $4$. Post-selecting one photon per output port projects both port pairs onto antisymmetric polarization singlets $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$, whose two interfering paths cancel completely when $\cot^2\gamma = \CR(\phi_1, \phi_2, \phi_3, \phi_4)$.}
+\label{fig:circuit}
+\end{figure}
+
+Specializing~\eqref{eq:matA} to $a_2 = b_4 = 1/\sqrt{2}$, $a_1 = b_3 = \cos\gamma/\sqrt{2}$, and $b_1 = -a_3 = \sin\gamma/\sqrt{2}$ yields the $4 \times 4$ real orthogonal interferometer (Figure~\ref{fig:circuit})
+\begin{equation}\label{eq:U_gamma}
+U(\gamma) = \frac{1}{\sqrt{2}} \begin{pmatrix}
+-\cos\gamma & 1 & \phantom{-}\sin\gamma & 0 \\
+\phantom{-}\cos\gamma & 1 & -\sin\gamma & 0 \\
+\phantom{-}\sin\gamma & 0 & \phantom{-}\cos\gamma & -1 \\
+\phantom{-}\sin\gamma & 0 & \phantom{-}\cos\gamma & \phantom{-}1
+\end{pmatrix} \in O(4) \subset U(4).
+\end{equation}
+Direct multiplication confirms $U(\gamma)^\top U(\gamma) = I_4$ for every $\gamma \in \R$, and~\eqref{eq:double_singlet} simplifies to
+\begin{equation}\label{eq:U_gamma_psi}
+\begin{aligned}
+\ket{\Psi_{(1,1,1,1)}(U(\gamma), \vec{\phi})}
+&= \frac{1}{4}\Bigl(\cos^2\gamma \det(\phi_2, \phi_1)\det(\phi_3, \phi_4) \\
+&\qquad\qquad - \sin^2\gamma \det(\phi_2, \phi_3)\det(\phi_1, \phi_4)\Bigr)\ket{\Psi^-}_{12}\otimes\ket{\Psi^-}_{34},
+\end{aligned}
+\end{equation}
+while the classical distinguishable probability~\eqref{eq:p_cl} is
+\begin{equation}\label{eq:U_gamma_pcl}
+P_{\mathrm{cl}}\bigl(U(\gamma)\bigr) = 4\left(\frac{\cos^2\gamma}{4}\right)^2 + 4\left(\frac{\sin^2\gamma}{4}\right)^2 = \frac{1}{4}\bigl(\cos^4\gamma + \sin^4\gamma\bigr) \ge \frac{1}{8} > 0.
+\end{equation}
+
+\begin{theorem}[Refutation of Shchesnovich's Conjecture and Anti-HOM Paradox]\label{thm:witness}
+For every four-tuple of pairwise non-collinear qubit states $\ket{\phi_1}, \dots, \ket{\phi_4} \in \C^2$ with $\CR(\phi_1, \phi_2, \phi_3, \phi_4) > 0$ (in particular, any four distinct linear polarizations up to input relabeling), setting $\gamma = \operatorname{arccot}\sqrt{\CR(\phi_1,\phi_2,\phi_3,\phi_4)} \in (0, \pi/2)$ produces an exact $4 \times 4$ orthogonal interferometer $U(\gamma) \in O(4)$ with $P(U(\gamma), \vec{\phi}) = 0$ and $P_{\mathrm{cl}}(U(\gamma)) \ge 1/8 > 0$, refuting both assertions of Shchesnovich's zero-probability conjecture.
+
+In particular, choose $\cos\gamma = 3/5$, $\sin\gamma = 4/5$, and the four normalized linear polarization states
+\begin{equation}\label{eq:witness_states}
+\ket{\phi_1} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad
+\ket{\phi_2} = \frac{1}{\sqrt{17}}\begin{pmatrix} 1 \\ 4 \end{pmatrix}, \quad
+\ket{\phi_3} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad
+\ket{\phi_4} = \frac{1}{\sqrt{10}}\begin{pmatrix} 1 \\ -3 \end{pmatrix}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \textbf{Strict partial distinguishability:} All six pairwise squared overlaps lie strictly in $(0, 1)$ (neither identical nor orthogonal):
+  \[
+  |J_{12}|^2 = \frac{1}{17}, \quad |J_{13}|^2 = \frac{1}{2}, \quad |J_{14}|^2 = \frac{1}{10}, \quad |J_{23}|^2 = \frac{25}{34}, \quad |J_{24}|^2 = \frac{121}{170}, \quad |J_{34}|^2 = \frac{1}{5}.
+  \]
+  \item \textbf{Refutation of Assertion~1:} The four-photon coincidence probability vanishes identically, $P(U, J) = 0$, while the classical probability is $P_{\mathrm{cl}}(U) = \frac{337}{2500} = 0.1348 > 0$.
+  \item \textbf{Refutation of Assertion~2 (Overlap Sensitivity):} Replacing $\ket{\phi_1}$ by $\ket{\phi_1(t)} = (1 + t^2)^{-1/2}(1, t)^\top$ ($t \in \R$) gives the exact coincidence probability
+  \begin{equation}\label{eq:sensitivity}
+  P(t) = \frac{441\,t^2}{53125(1 + t^2)},
+  \end{equation}
+  which vanishes exclusively at $t = 0$ and is strictly positive for every $t \neq 0$.
+  \item \textbf{Anti-HOM Paradox:} Making \emph{any} single pair of photons completely indistinguishable (setting $\ket{\phi_j} \mapsto \ket{\phi_i}$ while leaving the remaining two states unchanged) strictly increases the coincidence probability from $0$ to a positive value (Table~\ref{tab:antihom}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Unitarity $U(\gamma)^\top U(\gamma) = I_4$ and~\eqref{eq:U_gamma_pcl} follow by direct matrix multiplication. For the witness~\eqref{eq:witness_states} with unnormalized vectors $\tilde{\phi}_k = (1, r_k)^\top$, $r = (0, 4, 1, -3)$, the pairwise overlaps satisfy $J_{ab} = (1 + r_a r_b)/\sqrt{(1 + r_a^2)(1 + r_b^2)}$, giving the six strict values in Item~1. The cross-ratio is
+\[
+\CR(\phi_1, \phi_2, \phi_3, \phi_4)
+= \frac{(r_3 - r_2)(r_4 - r_1)}{(r_1 - r_2)(r_4 - r_3)}
+= \frac{(1 - 4)(-3 - 0)}{(0 - 4)(-3 - 1)} = \frac{9}{16} = \left(\frac{3}{4}\right)^2 = \cot^2\gamma,
+\]
+so~\eqref{eq:U_gamma_psi} vanishes identically, while~\eqref{eq:U_gamma_pcl} gives $P_{\mathrm{cl}}(U) = \frac{1}{4}\bigl((3/5)^4 + (4/5)^4\bigr) = 337/2500$.
+
+For Item~3, substituting $\ket{\phi_1(t)} = (1 + t^2)^{-1/2}(1, t)^\top$ into~\eqref{eq:U_gamma_psi} yields scalar prefactor
+\[
+S(t) = \frac{1}{4\sqrt{340(1 + t^2)}}\left(\frac{9}{25}(t - 4)(-4) - \frac{16}{25}(-3)(-3 - t)\right)
+= -\frac{21\,t}{25\sqrt{340(1 + t^2)}}.
+\]
+Since $\|\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}\|^2 = 4$, we obtain $P(t) = 4|S(t)|^2 = 441\,t^2 / [53125(1 + t^2)]$.
+
+For Item~4, setting $\ket{\phi_j} = \ket{\phi_i}$ in~\eqref{eq:U_gamma_psi} either kills exactly one of the two determinant products while leaving the other nonzero (for $(i, j) \in \{(1,2), (1,4), (2,3), (3,4)\}$), or makes both determinant products equal with nonzero coefficient $\cos^2\gamma - \sin^2\gamma = -\frac{7}{25} \neq 0$ (for $(i, j) \in \{(1,3), (2,4)\}$). Evaluating $4|S|^2$ in each case gives the six strictly positive rational values in Table~\ref{tab:antihom}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Anti-HOM paradox for the $4$-photon orthogonal witness in Theorem~\ref{thm:witness}: starting from $P = 0$ with four pairwise distinguishable photons, forcing \emph{any} pair $(i, j)$ to become completely indistinguishable ($\ket{\phi_j} \mapsto \ket{\phi_i}$) destroys the zero and strictly raises the coincidence probability.}
+\label{tab:antihom}
+\vspace{0.4em}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Identified pair & Modification & Exact coincidence probability $P$ & Decimal value \\
+\midrule
+None (baseline) & All $4$ distinct & $0$ & $0$ \\
+$(1, 2)$ & $\ket{\phi_2} \mapsto \ket{\phi_1}$ & $144 / 3125$ & $0.046080$ \\
+$(1, 3)$ & $\ket{\phi_3} \mapsto \ket{\phi_1}$ & $882 / 53125$ & $0.016602$ \\
+$(1, 4)$ & $\ket{\phi_4} \mapsto \ket{\phi_1}$ & $162 / 10625$ & $0.015247$ \\
+$(2, 3)$ & $\ket{\phi_3} \mapsto \ket{\phi_2}$ & $7938 / 903125$ & $0.008789$ \\
+$(2, 4)$ & $\ket{\phi_4} \mapsto \ket{\phi_2}$ & $882 / 180625$ & $0.004883$ \\
+$(3, 4)$ & $\ket{\phi_4} \mapsto \ket{\phi_3}$ & $144 / 10625$ & $0.013553$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why $\CR(\phi_1, \phi_2, \phi_3, \phi_4) \neq 1$ Prevents Trivial Indistinguishability]
+For four pairwise distinct points on $\mathbb{CP}^1$, the projective cross-ratio never equals $0$, $1$, or $\infty$. In particular, $\cot^2\gamma = \CR \neq 1$ ensures $\gamma \neq \pi/4$, which is precisely why $\cos^2\gamma - \sin^2\gamma = \cos(2\gamma) \neq 0$ and why the Anti-HOM paradox holds universally across all six pairs for every $4$-tuple with positive real cross-ratio. Note also that $\per(U(\gamma)) = 0$ identically (in agreement with Proposition~\ref{prop:per_zero}), yet the zero at~\eqref{eq:witness_states} is genuinely driven by four-photon partial coherence: every two-photon identification produces $P > 0$, and every continuous shift of the overlaps immediately lifts $P$ away from zero.
+\end{remark}
+
+What if four qubit states do \emph{not} lie on a common circle of the Bloch sphere, so their cross-ratio $\chi = \CR(\phi_1, \phi_2, \phi_3, \phi_4) \in \C \setminus \R$ is strictly non-real? In the $4 \times 4$ matrix~\eqref{eq:matA}, columns~$2$ and~$4$ are automatically unit-norm and orthogonal to columns~$1$ and~$3$ once $a_2 = b_4 = 1/\sqrt{2}$, while columns~$1$ and~$3$ act inside the $2$-dimensional subspace spanned by $e_- = (-1, 1, 0, 0)^\top/\sqrt{2}$ and $e_+ = (0, 0, 1, 1)^\top/\sqrt{2}$ via the $2 \times 2$ mixing matrix
+\[
+V = \sqrt{2}\begin{pmatrix} a_1 & a_3 \\ b_1 & b_3 \end{pmatrix}.
+\]
+Any $2 \times 2$ unitary $V \in U(2)$ satisfies $a_1^* a_3 + b_1^* b_3 = 0$, forcing $a_1 b_3 / (a_3 b_1) = -|b_3|^2 / |a_3|^2 < 0$ to be negative real. Hence a non-real cross-ratio cannot be realized by~\eqref{eq:matA} with $M = 4$ ports alone—but \emph{one single ancilla port} ($M = 5$) suffices for every $\chi \in \C \setminus \{0, 1\}$!
+
+\begin{theorem}[Universal $5$-Port Unitary Realization for Arbitrary Complex Cross-Ratios]\label{thm:5port}
+Let $\ket{\phi_1}, \dots, \ket{\phi_4} \in \C^2$ be \emph{any} four pairwise non-collinear qubit states on the Bloch sphere, with arbitrary cross-ratio $\chi = \CR(\phi_1, \phi_2, \phi_3, \phi_4) \in \C \setminus \{0, 1\}$. Then there exists an explicit $5 \times 5$ unitary interferometer $U_5 \in U(5)$ (one ancilla port) such that the four-photon coincidence event $\vec{m} = (1, 1, 1, 1, 0)$ satisfies $P(U_5, \vec{\phi}) = 0$ and $P_{\mathrm{cl}}(U_5) > 0$.
+\end{theorem}
+
+\begin{proof}
+Define the non-singular $2 \times 2$ matrix
+\[
+V_0 = \begin{pmatrix} 1 & 1 \\ 1 & -\chi \end{pmatrix},
+\]
+whose entries satisfy $(V_0)_{11}(V_0)_{22} / [(V_0)_{12}(V_0)_{21}] = -\chi$. Let $\sigma_1 \ge \sigma_2 > 0$ be the singular values of $V_0$ (strictly positive since $\det V_0 = -(1 + \chi) \neq 0$, and if $\chi = -1$ we replace $V_0$ by $\bigl(\begin{smallmatrix} 1 & 1 \\ -1 & 1 \end{smallmatrix}\bigr)$ which is already unitary up to $\sqrt{2}$, needing zero ancillas!). Set $V := V_0 / \sigma_1$. Then $\|V\|_{\mathrm{op}} = 1$, so $I_2 - V^\dagger V \succeq 0$ has eigenvalues $0$ and $1 - (\sigma_2/\sigma_1)^2 \in [0, 1)$, i.e., $\operatorname{rank}(I_2 - V^\dagger V) \le 1$. Writing $I_2 - V^\dagger V = w^\dagger w$ for a row vector $w \in \C^{1 \times 2}$, the $3 \times 2$ matrix $\bigl[\begin{smallmatrix} V \\ w \end{smallmatrix}\bigr]$ has orthonormal columns and therefore extends to a $3 \times 3$ unitary matrix
+\[
+W_3 = \begin{pmatrix} V & c \\ w & \alpha \end{pmatrix} \in U(3), \qquad c = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} \in \C^2.
+\]
+Embedding $W_3$ on the $3$-dimensional subspace $\operatorname{span}\{e_-, e_+, e_5\} \subset \C^5$ (and the identity on $\operatorname{span}\{(1,1,0,0,0)^\top/\sqrt{2},\, (0,0,-1,1,0)^\top/\sqrt{2}\}$) yields the explicit $5 \times 5$ unitary matrix
+\[
+U_5 = \begin{pmatrix}
+-V_{11}/\sqrt{2} & 1/\sqrt{2} & -V_{12}/\sqrt{2} & 0 & -c_1/\sqrt{2} \\
+\phantom{-}V_{11}/\sqrt{2} & 1/\sqrt{2} & \phantom{-}V_{12}/\sqrt{2} & 0 & \phantom{-}c_1/\sqrt{2} \\
+\phantom{-}V_{21}/\sqrt{2} & 0 & \phantom{-}V_{22}/\sqrt{2} & -1/\sqrt{2} & \phantom{-}c_2/\sqrt{2} \\
+\phantom{-}V_{21}/\sqrt{2} & 0 & \phantom{-}V_{22}/\sqrt{2} & \phantom{-}1/\sqrt{2} & \phantom{-}c_2/\sqrt{2} \\
+w_1 & 0 & w_2 & 0 & \alpha
+\end{pmatrix} \in U(5).
+\]
+Its leading $4 \times 4$ submatrix has the exact form~\eqref{eq:matA} with $a_1 b_3 / (a_3 b_1) = -\chi$, so Theorem~\ref{thm:double_singlet} guarantees $P(U_5, \vec{\phi}) = 0$, while $P_{\mathrm{cl}}(U_5) = \frac{1}{4}(|V_{11} V_{22}|^2 + |V_{12} V_{21}|^2) = \frac{1 + |\chi|^2}{4\sigma_1^4} > 0$.
+\end{proof}
+
+For example, the non-coplanar Bloch quadruple with slopes $r = (0, 1, i, -1)$ has $\chi = -i$, $\sigma_1 = \sqrt{2 + \sqrt{2}}$, and $P_{\mathrm{cl}}(U_5) = \frac{1}{2(2 + \sqrt{2})^2} = \frac{3 - 2\sqrt{2}}{4} \approx 0.042893 > 0$, while $P(U_5, \vec{\phi}) = 0$ identically.
+
+\section{General \texorpdfstring{$(N, d)$}{(N, d)} Phase Diagram, Irreducible \texorpdfstring{$2m$}{2m}-Photon Networks, and Mixed States}
+
+We now complete the phase diagram across all photon numbers $N \ge 4$ and all internal ranks $2 \le d \le N - 2$, construct genuinely collective (irreducible) $2m$-photon networks, and characterize mixed internal states.
+
+\begin{theorem}[Complete $(N, d)$ Phase Diagram and Irreducible $2m$-Photon Family]\label{thm:all_nd}
+\begin{enumerate}
+  \item \textbf{All $(N, d)$ with corank $\kappa = N - d \ge 2$:} For every integer $N \ge 4$ and every integer $d$ with $2 \le d \le N - 2$, there exist an $N \times N$ real orthogonal interferometer $U \in O(N)$ and $N$ pairwise distinguishable pure states $\ket{\phi_1}, \dots, \ket{\phi_N} \in \C^d$ spanning $\C^d$ such that the single-photon coincidence event $\vec{m} = (1, \dots, 1)$ satisfies $P(U, \vec{\phi}) = 0$ and $P_{\mathrm{cl}}(U) > 0$, while perturbing the partial-distinguishability overlaps strictly lifts $P$ above zero.
+  \item \textbf{Irreducible $m$-Singlet Orthogonal Networks ($N = 2m \ge 4$, $d = 2$):} For any integer $m \ge 2$, let $Q \in O(m)$ mix $m$ signal photons (ports $1, 3, \dots, 2m - 1$) into $m$ balanced $50\!:\!50$ output beamsplitters paired with $m$ reference photons (ports $2, 4, \dots, 2m$), defining the $2m \times 2m$ real orthogonal matrix $U_m(Q) \in O(2m)$ with entries
+  \begin{align*}
+  (U_m)_{2r-1,\, 2r} &= (U_m)_{2r,\, 2r} = \frac{1}{\sqrt{2}}, \\
+  -(U_m)_{2r-1,\, 2s-1} &= (U_m)_{2r,\, 2s-1} = \frac{Q_{r, s}}{\sqrt{2}} \qquad (1 \le r, s \le m),
+  \end{align*}
+  and all remaining entries zero. Then for any $2m$ qubit states $\ket{\phi_1}, \dots, \ket{\phi_{2m}} \in \C^2$,
+  \begin{equation}\label{eq:m_singlet}
+  \ket{\Psi_{(1,\dots,1)}(U_m(Q), \vec{\phi})} = 2^{-m}\,\per(B)\,\bigotimes_{r=1}^m \ket{\Psi^-}_{2r-1,\, 2r},
+  \qquad B_{r, s} := Q_{r, s} \det(\phi_{2r}, \phi_{2s-1}).
+  \end{equation}
+  In particular, for every $m \ge 2$ there exist $2m$ pairwise distinguishable linear polarizations and an irreducible (entrywise nonzero $Q$) orthogonal matrix $U_m(Q) \in O(2m)$ with $\per(B) = 0$ ($P = 0$) and $P_{\mathrm{cl}}(U_m(Q)) = 2^{-m} \per(|Q|^2) > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, set $U = U(\gamma) \oplus I_{N-4} \in O(N)$ using the exact $4 \times 4$ orthogonal witness of Theorem~\ref{thm:witness} on modes $1, \dots, 4$ with $\ket{\phi_1}, \dots, \ket{\phi_4} \in \C^2 \subset \C^d$. Choose $\ket{\phi_5}, \dots, \ket{\phi_{d+2}}$ as normalized perturbations of the remaining $d - 2$ orthonormal basis vectors $e_3, \dots, e_d$ (so $\operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_{d+2}}\} = \C^d$ and all pairs are non-collinear), and choose any remaining $N - d - 2$ states $\ket{\phi_{d+3}}, \dots, \ket{\phi_N} \in \C^d$ pairwise non-collinear with all previous states. Since modes $5, \dots, N$ are routed directly to output ports $5, \dots, N$ by $I_{N-4}$, the output state factorizes as $\ket{\Psi_{\mathrm{out}}} = \ket{\Psi_4(U(\gamma), \vec{\phi}_{1..4})} \otimes \ket{\phi_5} \otimes \dots \otimes \ket{\phi_N} = 0$, while $P_{\mathrm{cl}}(U) = P_{\mathrm{cl}}(U(\gamma)) = 337/2500 > 0$, and perturbing $\ket{\phi_1}$ gives~\eqref{eq:sensitivity}.
+
+For Part~2, each reference photon $2r$ can exit only in output pair $(2r - 1, 2r)$, so every contributing permutation $\sigma \in S_{2m}$ induces a bijection $\tau \in S_m$ sending signal photon $2\tau(r) - 1$ to output pair $(2r - 1, 2r)$ alongside reference photon $2r$. Summing over the $2^m$ independent within-pair swaps at each $50\!:\!50$ beamsplitter projects each pair $(2r - 1, 2r)$ onto $\frac{1}{2} Q_{r, \tau(r)} \det(\phi_{2r}, \phi_{2\tau(r)-1})\ket{\Psi^-}_{2r-1,\,2r}$. Summing over $\tau \in S_m$ yields~\eqref{eq:m_singlet}. To obtain an irreducible solution for any $m \ge 2$, choose $2m$ distinct real slopes $r_1, \dots, r_{2m}$ with $r_{2r} > r_{2s-1}$ for all $1 \le r, s \le m$, so that $D_{r, s} := \det(\phi_{2r}, \phi_{2s-1}) < 0$ for every $(r, s)$. Define $f(Q) := \per(Q \circ D)$ on the connected manifold $SO(m)$. At $Q_0 = I_m \in SO(m)$ we have $f(Q_0) = \prod_{r=1}^m D_{r, r}$ of sign $(-1)^m$, whereas at $Q_1 = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr) \oplus I_{m-2} \in SO(m)$ we have $f(Q_1) = -D_{1,2} D_{2,1} \prod_{r=3}^m D_{r,r}$ of exact opposite sign $-(-1)^m$. For every entry $(r, s)$, the coordinate hyperplane $H_{r,s} = \{Q \in SO(m) : Q_{r,s} = 0\}$ contains a signed permutation matrix $P \in SO(m)$ with $P_{r,s} = 0$ and $f(P) \neq 0$, so $f$ does not vanish identically on any irreducible component of $H_{r,s}$. Consequently, $\{Q \in SO(m) : f(Q) = 0\} \cap \bigcup_{r,s} H_{r,s}$ has codimension at least $2$ in $SO(m)$ and cannot disconnect $SO(m)$. Taking a smooth path in $SO(m) \setminus \bigl(\{f = 0\} \cap \bigcup_{r,s} H_{r,s}\bigr)$ from $Q_0$ to $Q_1$, the Intermediate Value Theorem produces an entrywise nonzero matrix $Q^* \in SO(m)$ with $f(Q^*) = 0$, giving an irreducible $U_m(Q^*) \in O(2m)$ with $P = 0$ and $P_{\mathrm{cl}} = 2^{-m}\per(|Q^*|^2) > 0$.
+\end{proof}
+
+For $m = 3$ ($N = 6$ photons, $d = 2$), our verification script explicitly exhibits an irreducible $Q \in SO(3)$ ($\min_{r,s} |Q_{r,s}| > 0.085$) for the six linear polarizations $r = (0, 5, 1, -2, 2, -4)$ (all $15$ pairwise overlaps strictly in $(0, 1)$), achieving $\|\ket{\Psi_6}\| < 10^{-16}$ across all $6! = 720$ permutations while $P_{\mathrm{cl}}(U_6) \approx 0.056087 > 0$.
+
+Finally, we note how Shchesnovich's general mixed-state formulation~\cite[Eq.~(1)]{Shchesnovich2015PRA} reduces directly to the pure-state analysis above.
+
+\begin{proposition}[Mixed-State Support Characterization and Rank Rigidity]\label{prop:mixed}
+Let $N$ photons enter distinct input modes in independent mixed internal states $\rho_1, \dots, \rho_N$ on $\Hilb_{\mathrm{int}}$, with spectral decompositions $\rho_k = \sum_{a} p_{k, a} \ket{\psi_{k, a}}\bra{\psi_{k, a}}$ ($p_{k, a} > 0$). Then for any unitary $U \in U(M)$ and output $\vec{m}$,
+\[
+P(U, \rho_1, \dots, \rho_N; \vec{m}) = 0 \iff P\bigl(U, \ket{\chi_1}, \dots, \ket{\chi_N}; \vec{m}\bigr) = 0 \quad \forall\, (\ket{\chi_1}, \dots, \ket{\chi_N}) \in \prod_{k=1}^N \supp(\rho_k).
+\]
+In particular:
+\begin{enumerate}
+  \item In the $4$-mode interferometer $U(\gamma)$ of~\eqref{eq:U_gamma} with $\gamma \in (0, \pi/2)$, no genuinely mixed qubit state ($\operatorname{rank}(\rho_k) = 2$) can participate in a zero coincidence event unless two of the remaining photons are identical.
+  \item For every $N \ge 5$, genuinely mixed internal states \emph{can} occur in a non-classical zero with no identical pair (for example, placing a mixed state $\rho_5$ in spectator mode~$5$ of $U(\gamma) \oplus I_{N-4}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By linearity of the Born rule in $\rho_1 \otimes \dots \otimes \rho_N$,
+\[
+P(U, \rho_1, \dots, \rho_N; \vec{m})
+= \sum_{a_1, \dots, a_N} \left(\prod_{k=1}^N p_{k, a_k}\right) \|\ket{\Psi_{\vec{m}}(A, \ket{\psi_{1,a_1}}, \dots, \ket{\psi_{N,a_N}})}\|^2.
+\]
+Since every $p_{k, a_k} > 0$, this vanishes if and only if $\ket{\Psi_{\vec{m}}(A, \ket{\psi_{1,a_1}}, \dots, \ket{\psi_{N,a_N}})} = 0$ for every choice of eigenvectors. By multilinearity of~\eqref{eq:psi_out} in each $\ket{\phi_k}$, vanishing on a basis of each $\supp(\rho_k)$ is equivalent to vanishing on the entire Cartesian product $\prod_{k=1}^N \supp(\rho_k)$. For Item~1, if $\supp(\rho_1) = \C^2$ in~\eqref{eq:U_gamma_psi}, the linear functional
+\[
+\ket{\chi_1} \longmapsto \cos^2\gamma\det(\phi_2, \chi_1)\det(\phi_3, \phi_4) - \sin^2\gamma\det(\phi_2, \phi_3)\det(\chi_1, \phi_4)
+\]
+vanishes on all of $\C^2$; evaluating at $\ket{\chi_1} = \ket{\phi_2}$ forces $\det(\phi_2, \phi_3)\det(\phi_2, \phi_4) = 0$, so either $\ket{\phi_2} \parallel \ket{\phi_3}$ or $\ket{\phi_2} \parallel \ket{\phi_4}$. Item~2 follows immediately from $U(\gamma) \oplus I_{N-4}$.
+\end{proof}
+
+\section{Formal Verification and Experimental Remarks}
+
+\subsection{Machine-Checked Formalization and Independent Verification}
+All algebraic pillars of our resolution have been formally verified in pure Lean~4 (v4.36.0, zero external library dependencies, standard core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) in \texttt{lean/DoubleSingletRefutation.lean}, including:
+\begin{itemize}
+  \item \texttt{corank1\_universal\_ring\_identity} and \texttt{corank1\_case3\_contradiction\_int} (the core algebraic contradiction of Theorem~\ref{thm:corank1} over arbitrary commutative rings and $\Z$);
+  \item \texttt{n3\_bunched\_21\_impossibility} (polynomial refutation for $N = 3$ bunched output $(2, 1)$);
+  \item \texttt{double\_singlet\_collapse} (symbolic verification of all $16$ tensor components of~\eqref{eq:double_singlet} over an arbitrary commutative ring $R$);
+  \item \texttt{orthogonal\_3bs\_unitarity} and \texttt{double\_singlet\_permanent\_zero};
+  \item \texttt{witness\_unitarity}, \texttt{witness\_all\_overlaps\_strict}, \texttt{witness\_exact\_zero\_probability},\\
+        \texttt{witness\_classical\_probability\_positive}, \texttt{witness\_perturbation\_sensitivity},\\
+        and \texttt{witness\_anti\_hom\_paradox} (exact integer-scaled certification of every claim in Theorem~\ref{thm:witness}).
+\end{itemize}
+An independent Python/SymPy/NumPy verification script (\texttt{code/verify\_interference.py}) additionally verifies Shchesnovich's direct $24 \times 24$ Gram-matrix probability sum~\eqref{eq:prob_gram} for the witness~\eqref{eq:witness_states}, the $5$-port complex cross-ratio realization of Theorem~\ref{thm:5port} at $\chi = -i$, and the irreducible $6$-photon orthogonal interferometer of Theorem~\ref{thm:all_nd}.
+
+\subsection{Experimental Realizability}
+From an experimental quantum-optics standpoint, the counterexample of Theorem~\ref{thm:witness} is remarkably compact. Unlike general Haar-random $4$-mode interferometers, $U(\gamma)$ in Figure~\ref{fig:circuit} requires only \emph{three} polarization-independent beamsplitters—one variable beamsplitter of reflectivity $R = \cos^2\gamma$ followed by two balanced $50\!:\!50$ beamsplitters—with no ancilla ports and no phase stabilization between the input arms beyond standard temporal overlap. Using four linear polarizers (e.g., half-wave plates at angles $0^\circ$, $\arctan 4 \approx 75.96^\circ$, $45^\circ$, and $-\arctan 3 \approx -71.57^\circ$ with $R = 9/25 = 36\%$), four-fold coincidence counts drop to zero ($P = 0$) against a large classical baseline ($P_{\mathrm{cl}} = 13.48\%$), and rotating \emph{any} single half-wave plate—even toward exact polarization matching with another photon—immediately restores coincidences in direct observation of the Anti-HOM paradox.
+
+\section*{Data and Code Availability}
+All formal proofs (\texttt{lean/DoubleSingletRefutation.lean}) and independent verification scripts (\texttt{code/verify\_interference.py}) are publicly archived at \url{https://github.com/nathanorlandogowda/multiphoton-zero-interference}.
+
+\begin{thebibliography}{11}
+
+\bibitem{Shchesnovich2015PRA}
+V.~S.~Shchesnovich,
+\emph{Partial indistinguishability theory for multiphoton experiments in multiport devices},
+Phys.\ Rev.\ A \textbf{91}, 013844 (2015).
+\href{https://doi.org/10.1103/PhysRevA.91.013844}{doi:10.1103/PhysRevA.91.013844}.
+
+\bibitem{HongOuMandel1987}
+C.~K.~Hong, Z.~Y.~Ou, and L.~Mandel,
+\emph{Measurement of subpicosecond time intervals between two photons by interference},
+Phys.\ Rev.\ Lett.\ \textbf{59}, 2044--2046 (1987).
+\href{https://doi.org/10.1103/PhysRevLett.59.2044}{doi:10.1103/PhysRevLett.59.2044}.
+
+\bibitem{Tichy2010}
+M.~C.~Tichy, M.~Tiersch, F.~de~Melo, F.~Mintert, and A.~Buchleitner,
+\emph{Zero-Transmission Law for Multiport Beam Splitters},
+Phys.\ Rev.\ Lett.\ \textbf{104}, 220405 (2010).
+\href{https://doi.org/10.1103/PhysRevLett.104.220405}{doi:10.1103/PhysRevLett.104.220405}.
+
+\bibitem{Mayer2011}
+K.~Mayer, M.~C.~Tichy, F.~Mintert, T.~Konrad, and A.~Buchleitner,
+\emph{Counting statistics of many-particle quantum walks},
+Phys.\ Rev.\ A \textbf{83}, 062307 (2011).
+\href{https://doi.org/10.1103/PhysRevA.83.062307}{doi:10.1103/PhysRevA.83.062307}.
+
+\bibitem{AaronsonArkhipov2013}
+S.~Aaronson and A.~Arkhipov,
+\emph{The Computational Complexity of Linear Optics},
+Theory Comput.\ \textbf{9}, 143--252 (2013).
+\href{https://doi.org/10.4086/toc.2013.v009a004}{doi:10.4086/toc.2013.v009a004}.
+
+\bibitem{Shchesnovich2015Trace}
+V.~S.~Shchesnovich,
+\emph{Tight bound on the trace distance between a realistic device with partially indistinguishable bosons and the ideal BosonSampling},
+Phys.\ Rev.\ A \textbf{91}, 063842 (2015).
+\href{https://doi.org/10.1103/PhysRevA.91.063842}{doi:10.1103/PhysRevA.91.063842}.
+
+\bibitem{Shchesnovich2016PRL}
+V.~S.~Shchesnovich,
+\emph{Universality of Generalized Bunching and Efficient Assessment of Boson Sampling},
+Phys.\ Rev.\ Lett.\ \textbf{116}, 123601 (2016).
+\href{https://doi.org/10.1103/PhysRevLett.116.123601}{doi:10.1103/PhysRevLett.116.123601}.
+
+\bibitem{Dittel2018PRL}
+C.~Dittel, G.~Dufour, M.~Walschaers, G.~Weihs, A.~Buchleitner, and R.~Keil,
+\emph{Totally Destructive Many-Particle Interference},
+Phys.\ Rev.\ Lett.\ \textbf{120}, 240404 (2018).
+\href{https://doi.org/10.1103/PhysRevLett.120.240404}{doi:10.1103/PhysRevLett.120.240404}.
+
+\bibitem{Dittel2018PRA}
+C.~Dittel, G.~Dufour, M.~Walschaers, G.~Weihs, A.~Buchleitner, and R.~Keil,
+\emph{Totally destructive interference for permutation-symmetric many-particle states},
+Phys.\ Rev.\ A \textbf{97}, 062116 (2018).
+\href{https://doi.org/10.1103/PhysRevA.97.062116}{doi:10.1103/PhysRevA.97.062116}.
+
+\bibitem{Munzberg2021}
+J.~M\"unzberg, C.~Dittel, M.~Lebugle, A.~Buchleitner, A.~Szameit, G.~Weihs, and R.~Keil,
+\emph{Symmetry Allows for Distinguishability in Totally Destructive Many-Particle Interference},
+PRX Quantum \textbf{2}, 020326 (2021).
+\href{https://doi.org/10.1103/PRXQuantum.2.020326}{doi:10.1103/PRXQuantum.2.020326}.
+
+\bibitem{BezerraShchesnovich2023}
+M.~E.~O.~Bezerra and V.~S.~Shchesnovich,
+\emph{Families of bosonic suppression laws beyond the permutation symmetry principle},
+New J.\ Phys.\ \textbf{25}, 093047 (2023).
+\href{https://doi.org/10.1088/1367-2630/acfa1e}{doi:10.1088/1367-2630/acfa1e}.
+
+\end{thebibliography}
+
+\end{document}
