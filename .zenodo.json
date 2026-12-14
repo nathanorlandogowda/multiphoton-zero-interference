@@ -1,7 +1,8 @@
 {
-  "title": "Exact Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture",
-  "description": "Complete resolution of V. S. Shchesnovich's zero-probability conjecture (Phys. Rev. A 91, 013844, 2015) across all photon numbers N, internal dimensions d, and output configurations: universal algebraic proof of impossibility at internal corank N - d <= 1 (settling all N <= 3 and all bunched outputs), explicit 3-beamsplitter 4x4 orthogonal unitary counterexample at N = 4, d = 2 governed by the projective cross-ratio of four qubit states, exact 5-port unitary realization for arbitrary complex cross-ratios, irreducible 2m-photon orthogonal extensions, Lean 4.36.0 formalization, and independent symbolic/numerical verification.",
-  "upload_type": "software",
+  "title": "Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy for Shchesnovich's Zero-Probability Conjecture",
+  "description": "Results on the zero-probability conjecture of V. S. Shchesnovich (Phys. Rev. A 91, 013844, 2015). The paper proves that the conjecture holds when the internal corank N - d is at most 1 (in particular for every N <= 3), and gives an explicit counterexample with N = 4 photons and internal dimension d = 2 (an exact rational witness), together with a five-port realisation and further constructions for larger N. This is a preprint and has not been peer reviewed. The Lean 4 files check only the parts listed in the README; the remaining arguments are proved in the paper and tested by computer. AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
   "creators": [
     {
       "name": "Gowda, Nathan Orlando",
@@ -9,18 +10,15 @@
       "orcid": "0009-0008-6953-8905"
     }
   ],
+  "license": "MIT",
+  "version": "v1.1",
   "keywords": [
     "multiphoton interference",
     "partial distinguishability",
-    "Boson Sampling",
-    "Hong-Ou-Mandel effect",
     "linear optics",
-    "matrix permanent",
-    "projective cross-ratio",
-    "Shchesnovich conjecture",
-    "Lean 4"
+    "permanents",
+    "boson sampling"
   ],
-  "license": "MIT",
   "related_identifiers": [
     {
       "identifier": "10.1103/PhysRevA.91.013844",
