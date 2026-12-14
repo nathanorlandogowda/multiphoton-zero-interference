@@ -329,7 +329,7 @@ while the classical distinguishable probability~\eqref{eq:p_cl} is
 P_{\mathrm{cl}}\bigl(U(\gamma)\bigr) = 4\left(\frac{\cos^2\gamma}{4}\right)^2 + 4\left(\frac{\sin^2\gamma}{4}\right)^2 = \frac{1}{4}\bigl(\cos^4\gamma + \sin^4\gamma\bigr) \ge \frac{1}{8} > 0.
 \end{equation}
 
-\begin{theorem}[Refutation of Shchesnovich's Conjecture and Anti-HOM Paradox]\label{thm:witness}
+\begin{theorem}[Refutation of Shchesnovich's Conjecture and Pairwise-Identification Sensitivity]\label{thm:witness}
 For every four-tuple of pairwise non-collinear qubit states $\ket{\phi_1}, \dots, \ket{\phi_4} \in \C^2$ with $\CR(\phi_1, \phi_2, \phi_3, \phi_4) > 0$ (in particular, any four distinct linear polarizations up to input relabeling), setting $\gamma = \operatorname{arccot}\sqrt{\CR(\phi_1,\phi_2,\phi_3,\phi_4)} \in (0, \pi/2)$ produces an exact $4 \times 4$ orthogonal interferometer $U(\gamma) \in O(4)$ with $P(U(\gamma), \vec{\phi}) = 0$ and $P_{\mathrm{cl}}(U(\gamma)) \ge 1/8 > 0$, refuting both assertions of Shchesnovich's zero-probability conjecture.
 
 In particular, choose $\cos\gamma = 3/5$, $\sin\gamma = 4/5$, and the four normalized linear polarization states
@@ -351,7 +351,7 @@ Then:
   P(t) = \frac{441\,t^2}{53125(1 + t^2)},
   \end{equation}
   which vanishes exclusively at $t = 0$ and is strictly positive for every $t \neq 0$.
-  \item \textbf{Anti-HOM Paradox:} Making \emph{any} single pair of photons completely indistinguishable (setting $\ket{\phi_j} \mapsto \ket{\phi_i}$ while leaving the remaining two states unchanged) strictly increases the coincidence probability from $0$ to a positive value (Table~\ref{tab:antihom}).
+  \item \textbf{Pairwise-identification sensitivity:} Making \emph{any} single pair of photons completely indistinguishable (setting $\ket{\phi_j} \mapsto \ket{\phi_i}$ while leaving the remaining two states unchanged) strictly increases the coincidence probability from $0$ to a positive value (Table~\ref{tab:antihom}).
 \end{enumerate}
 \end{theorem}
 
@@ -501,13 +501,16 @@ All algebraic pillars of our resolution have been formally verified in pure Lean
         \texttt{witness\_classical\_probability\_positive}, \texttt{witness\_perturbation\_sensitivity},\\
         and \texttt{witness\_anti\_hom\_paradox} (exact integer-scaled certification of every claim in Theorem~\ref{thm:witness}).
 \end{itemize}
-An independent Python/SymPy/NumPy verification script (\texttt{code/verify\_interference.py}) additionally verifies Shchesnovich's direct $24 \times 24$ Gram-matrix probability sum~\eqref{eq:prob_gram} for the witness~\eqref{eq:witness_states}, the $5$-port complex cross-ratio realization of Theorem~\ref{thm:5port} at $\chi = -i$, and the irreducible $6$-photon orthogonal interferometer of Theorem~\ref{thm:all_nd}.
+An independent Python/SymPy/NumPy verification script (\texttt{code/verify\_interference.py}) additionally verifies Shchesnovich's direct $24 \times 24$ Gram-matrix probability sum~\eqref{eq:prob_gram} for the witness~\eqref{eq:witness_states}, the $5$-port complex cross-ratio realization of Theorem~\ref{thm:5port} at $\chi = -i$, and the irreducible $6$-photon orthogonal interferometer of Theorem~\ref{thm:all_nd}. The Lean file does not formalize the general-$N$ induction in Theorem~\ref{thm:corank1}, the $5$-port complex dilation in Theorem~\ref{thm:5port}, or the $N\ge 6$ family in Theorem~\ref{thm:all_nd}; those are proved analytically above.
 
 \subsection{Experimental Realizability}
-From an experimental quantum-optics standpoint, the counterexample of Theorem~\ref{thm:witness} is remarkably compact. Unlike general Haar-random $4$-mode interferometers, $U(\gamma)$ in Figure~\ref{fig:circuit} requires only \emph{three} polarization-independent beamsplitters—one variable beamsplitter of reflectivity $R = \cos^2\gamma$ followed by two balanced $50\!:\!50$ beamsplitters—with no ancilla ports and no phase stabilization between the input arms beyond standard temporal overlap. Using four linear polarizers (e.g., half-wave plates at angles $0^\circ$, $\arctan 4 \approx 75.96^\circ$, $45^\circ$, and $-\arctan 3 \approx -71.57^\circ$ with $R = 9/25 = 36\%$), four-fold coincidence counts drop to zero ($P = 0$) against a large classical baseline ($P_{\mathrm{cl}} = 13.48\%$), and rotating \emph{any} single half-wave plate—even toward exact polarization matching with another photon—immediately restores coincidences in direct observation of the Anti-HOM paradox.
+From an experimental quantum-optics standpoint, the counterexample of Theorem~\ref{thm:witness} is compact. Unlike general Haar-random $4$-mode interferometers, $U(\gamma)$ in Figure~\ref{fig:circuit} requires only \emph{three} polarization-independent beamsplitters---one variable beamsplitter of reflectivity $R = \cos^2\gamma$ followed by two balanced $50\!:\!50$ beamsplitters---with no ancilla ports and no phase stabilization between the input arms beyond standard temporal overlap. Using four linear polarizers (e.g., half-wave plates at angles $0^\circ$, $\arctan 4 \approx 75.96^\circ$, $45^\circ$, and $-\arctan 3 \approx -71.57^\circ$ with $R = 9/25 = 36\%$), four-fold coincidence counts drop to zero ($P = 0$) against a large classical baseline ($P_{\mathrm{cl}} = 13.48\%$), and rotating \emph{any} single half-wave plate---even toward exact polarization matching with another photon---immediately restores coincidences.
 
 \section*{Data and Code Availability}
 All formal proofs (\texttt{lean/DoubleSingletRefutation.lean}) and independent verification scripts (\texttt{code/verify\_interference.py}) are publicly archived at \url{https://github.com/nathanorlandogowda/multiphoton-zero-interference}.
+
+\medskip
+\noindent\textbf{Disclosure.} AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.
 
 \begin{thebibliography}{11}
 

@@ -1,32 +1,31 @@
 # Exact Destructive Interference of Pairwise Distinguishable Photons
 
-This repository accompanies the paper **"Exact Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture"** by Nathan Orlando Gowda (Universitas Padjadjaran).
+Preprint and verification repository by Nathan Orlando Gowda (Universitas Padjadjaran), addressing the zero-probability conjecture of V. S. Shchesnovich (*Phys. Rev. A* **91**, 013844, 2015) for multiphoton linear-optical scattering.
 
-## Overview
+## Verification Status Table
 
-In *Physical Review A* **91**, 013844 (2015), V. S. Shchesnovich formulated the **zero-probability conjecture** for multiphoton linear-optical scattering: that any non-classical zero output probability ($P = 0$) must originate from exact amplitude cancellation among a subset of *completely indistinguishable* photons, and must remain unchanged when the partial-distinguishability overlaps between non-identical photons are varied.
+| Result in Paper | Status | Notes on Coverage |
+|---|---|---|
+| **Proposition 2.1** (Hyperplane-avoidance necessary condition: $P=0 \implies \operatorname{per}(A)=0$) | PROVEN BY HAND | Proved analytically for all $N \ge 2$ and all output mode configurations $\vec{m}$. Not formalized in Lean. |
+| **Theorem 2.2 & Corollary 2.3** (Corank-1 impossibility: $\kappa = N - d \le 1$, pairwise non-identical photons $\implies P=0 \iff P_{\mathrm{cl}}=0$) | PROVEN BY HAND; CHECKED IN LEAN 4 (core algebra & $N=3$ bunched case) | General-$N$ proof is analytic in the paper. Lean 4 verifies the corank-1 algebraic contradiction and the $N=3$ bunched $(2,1)$ impossibility. |
+| **Theorem 3.1** (Double-singlet collapse and cross-ratio condition $\cot^2\gamma = \operatorname{CR}(\phi_1,\phi_2,\phi_3,\phi_4)$ for $U(\gamma)\in O(4)$) | PROVEN BY HAND; CHECKED BY COMPUTER; CHECKED IN LEAN 4 | Symbolic 16-component expansion over an arbitrary commutative ring and symbolic orthogonality of $U(\gamma)$ verified in Lean 4 and SymPy. |
+| **Theorem 3.2** (Concrete rational counterexample at $N=4, d=2$: $P=0$, $P_{\mathrm{cl}}=337/2500$, perturbation sensitivity $P(t)>0$, and pairwise-identification probability increase) | PROVEN BY HAND; CHECKED BY COMPUTER; CHECKED IN LEAN 4 | Exact rational identities verified in Lean 4 (`DoubleSingletRefutation.lean`) and via direct $24\times 24$ Gram-matrix permanent evaluation in Python. |
+| **Theorem 3.3** (Minimal 5-port unitary dilation $U_5\in U(5)$ for non-coplanar Bloch quadruples) | PROVEN BY HAND; CHECKED BY COMPUTER | Proved analytically and checked numerically/symbolically at $\chi=-i$ ($P_{\mathrm{cl}}=(3-2\sqrt{2})/4$) in Python. Not formalized in Lean. |
+| **Theorem 4.1 & Proposition 4.2** ($(N,d)$ phase diagram for $N\ge 4, 2\le d\le N-2$, irreducible $2m$-photon $O(2m)$ family, and mixed-state support criterion) | PROVEN BY HAND; CHECKED BY COMPUTER | Proved analytically for all $N\ge 4$; irreducible $N=6$ witness checked numerically in Python. Not formalized in Lean. |
 
-We resolve this conjecture completely across all photon numbers $N$, internal Hilbert-space dimensions $d = \dim\operatorname{span}\{|\phi_1\rangle,\dots,|\phi_N\rangle\}$, and output mode configurations $\vec{m}$:
+## Files
 
-1. **Universal Corank-1 Impossibility (Theorem 2.2):** Whenever the internal corank $\kappa = N - d \le 1$ and no two photons are identical ($|\langle \phi_a | \phi_b \rangle| < 1$ for all $a \neq b$), exact zero output probability is impossible unless the classical distinguishable probability vanishes ($P_{\mathrm{cl}} = 0$). This holds for every $N \ge 3$, every $M$-port unitary $U \in U(M)$, every zero-entry pattern, and both single-photon and arbitrarily bunched outputs—unconditionally proving the conjecture for all $N \le 3$.
-2. **Exact Double-Singlet Collapse & Refutation at $N = 4, d = 2$ (Theorems 3.1–3.2):** At the sharp threshold $\kappa = 2$ ($N = 4$ photons in $\mathbb{C}^2$), a 3-beamsplitter $4 \times 4$ real orthogonal interferometer $U(\gamma) \in O(4)$ collapses the coincidence state onto $|\Psi^-\rangle_{12} \otimes |\Psi^-\rangle_{34}$ with amplitude vanishing if and only if $\cot^2\gamma = \operatorname{CR}(\phi_1,\phi_2,\phi_3,\phi_4)$, the projective cross-ratio of the four polarization states.
-   - At $\cos\gamma = 3/5$, $\sin\gamma = 4/5$ and linear polarization slopes $r = (0, 4, 1, -3)$, all six pairwise overlaps satisfy $0 < |\langle \phi_a | \phi_b \rangle|^2 < 1$, the exact quantum output probability is $P(U, J) = 0$, and the classical probability is $P_{\mathrm{cl}}(U) = 337/2500 = 0.1348 > 0$.
-   - Perturbing $|\phi_1\rangle \propto (1, t)$ yields $P(t) = \frac{441\,t^2}{53125(1+t^2)} > 0$ for every $t \neq 0$, refuting the distinguishability-invariance assertion as well.
-   - **Anti-HOM Paradox:** Making any single pair of photons identical strictly *increases* the output probability from $0$ to a positive value.
-3. **Full Generality (Theorems 3.3 & 4.1):** A minimal 5-port unitary dilation $U_5 \in U(5)$ realizes $P = 0$ for arbitrary non-coplanar Bloch-sphere quadruples (complex cross-ratio), completing the $(N, d)$ phase diagram for all $N \ge 4$ and $2 \le d \le N - 2$, together with an irreducible $2m$-photon $m$-singlet orthogonal family.
+- [`paper/multiphoton_zero_interference.tex`](paper/multiphoton_zero_interference.tex) and [`paper/multiphoton_zero_interference.pdf`](paper/multiphoton_zero_interference.pdf): Self-contained manuscript with proofs and optical circuit diagram.
+- [`lean/DoubleSingletRefutation.lean`](lean/DoubleSingletRefutation.lean): Lean 4.36.0 core verification (no external packages). Covers the corank-1 algebraic contradiction, the $N=3$ bunched $(2,1)$ impossibility, the 16-component symbolic double-singlet identity over an arbitrary commutative ring, symbolic orthogonality of $U(\gamma)$, and the rational $N=4$ witness identities. Does **not** formalize the general-$N$ induction of Theorem 2.2, the 5-port complex dilation (Theorem 3.3), or the $N\ge 6$ family (Theorem 4.1).
+- [`code/verify_interference.py`](code/verify_interference.py): Python/SymPy/NumPy verification script across four test suites, including $24\times 24$ Gram-matrix permanent checks and an $N=6$ irreducible witness.
 
-## Repository Contents
-
-- `paper/multiphoton_zero_interference.tex` & `paper/multiphoton_zero_interference.pdf` — Self-contained manuscript with full human-readable proofs and optical circuit diagram.
-- `lean/DoubleSingletRefutation.lean` — Formal verification in pure Lean 4.36.0 core of the corank-1 algebraic contradiction, the $N = 3$ bunched $(2,1)$ impossibility, the 16-component symbolic double-singlet collapse over an arbitrary commutative ring, symbolic orthogonality of $U(\gamma)$, and the exact rational witness properties.
-- `code/verify_interference.py` — Independent Python/SymPy/NumPy verification suite covering all four theorem families, including direct $24 \times 24$ Gram-matrix evaluation and an explicit irreducible 6-photon orthogonal witness.
-
-## Reproducing the Verification
+## Reproducing the Checks
 
 ```bash
-# 1. Run the independent symbolic & numerical verification suite
 python code/verify_interference.py
-
-# 2. Type-check the Lean 4 formalization (tested with Lean 4.36.0)
 lean lean/DoubleSingletRefutation.lean
 ```
+
+## Disclosure
+
+AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.
