@@ -14,7 +14,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Exact Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture},
+  pdftitle={Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy for Shchesnovich's Zero-Probability Conjecture},
   pdfauthor={Nathan Orlando Gowda}
 }
 
@@ -40,7 +40,7 @@
 \newcommand{\bra}[1]{\langle #1|}
 \newcommand{\braket}[2]{\langle #1 | #2 \rangle}
 
-\title{\textbf{Exact Destructive Interference of Pairwise Distinguishable Photons:\\Corank Dichotomy and Resolution of Shchesnovich's Zero-Probability Conjecture}}
+\title{\textbf{Destructive Interference of Pairwise Distinguishable Photons:\\Corank Dichotomy for Shchesnovich's Zero-Probability Conjecture}}
 
 \author{Nathan Orlando Gowda\thanks{Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran, Sumedang, Indonesia. Email: \texttt{nathan25002@mail.unpad.ac.id}. ORCID: \href{https://orcid.org/0009-0008-6953-8905}{0009-0008-6953-8905}.}}
 
@@ -52,8 +52,8 @@
 \begin{abstract}
 In the partial-indistinguishability theory of multiphoton linear-optical scattering, Shchesnovich [\emph{Phys.\ Rev.\ A} \textbf{91}, 013844 (2015)] formulated the \emph{zero-probability conjecture}: that any non-classical zero output probability ($P = 0$) must arise from exact amplitude cancellation among a subset of completely indistinguishable photons (Assertion~1), and must remain identically zero when the partial-distinguishability overlaps between non-identical photons are varied (Assertion~2). We resolve this conjecture completely for all photon numbers $N$, all internal Hilbert-space dimensions $d = \dim\operatorname{span}\{\ket{\phi_1},\dots,\ket{\phi_N}\}$, and all single-photon or bunched output configurations $\vec{m}$, establishing a sharp dichotomy governed by the \emph{internal corank} $\kappa = N - d$:
 \begin{enumerate}
-  \item \textbf{Universal Corank-$1$ Impossibility ($\kappa \le 1$, all $N \ge 3$):} Whenever $\kappa \le 1$ and no two photons are completely indistinguishable ($|\braket{\phi_a}{\phi_b}| < 1$ for all $a \neq b$), exact zero output probability is impossible unless the classical distinguishable probability vanishes ($P_{\mathrm{cl}} = 0$). Our proof applies to every $M$-port unitary $U \in U(M)$, every zero-entry pattern, and every single-photon or bunched output configuration $\vec{m}$, unconditionally proving Shchesnovich's conjecture for all $N \le 3$.
-  \item \textbf{Exact Double-Singlet Refutation at the Sharp Threshold ($\kappa = 2$, $N = 4$, $d = 2$):} At $N = 4$ photons in $\C^2$ (e.g., optical polarization), Shchesnovich's conjecture fails in \emph{both} assertions. A three-beamsplitter real orthogonal interferometer $U(\gamma) \in O(4) \subset U(4)$ collapses the four-photon coincidence state onto the double-singlet state $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with amplitude controlled by the projective cross-ratio of the four qubit states: $P = 0$ if and only if $\cot^2\gamma = \CR(\phi_1,\phi_2,\phi_3,\phi_4)$. Explicitly, for $\cos\gamma = 3/5$, $\sin\gamma = 4/5$ and linear polarization slopes $r = (0, 4, 1, -3)$, all six pairwise overlaps satisfy $0 < |\braket{\phi_a}{\phi_b}|^2 < 1$, yet $P(U, J) = 0$ identically while $P_{\mathrm{cl}}(U) = 337/2500 = 0.1348 > 0$. Perturbing $\ket{\phi_1} \propto (1, t)$ gives $P(t) = 441\,t^2 / [53125(1+t^2)] > 0$ for every $t \neq 0$, refuting Assertion~2 as well, and making any single pair of photons identical strictly \emph{increases} $P$ from $0$ to a positive value (an \emph{anti-HOM paradox}).
+  \item \textbf{Corank-$1$ Impossibility ($\kappa \le 1$, all $N \ge 3$):} Whenever $\kappa \le 1$ and no two photons are completely indistinguishable ($|\braket{\phi_a}{\phi_b}| < 1$ for all $a \neq b$), exact zero output probability is impossible unless the classical distinguishable probability vanishes ($P_{\mathrm{cl}} = 0$). Our proof applies to every $M$-port unitary $U \in U(M)$, every zero-entry pattern, and every single-photon or bunched output configuration $\vec{m}$, proving Shchesnovich's conjecture for all $N \le 3$.
+  \item \textbf{Exact Double-Singlet Refutation at the Sharp Threshold ($\kappa = 2$, $N = 4$, $d = 2$):} At $N = 4$ photons in $\C^2$ (e.g., optical polarization), Shchesnovich's conjecture fails in \emph{both} assertions. A three-beamsplitter real orthogonal interferometer $U(\gamma) \in O(4) \subset U(4)$ collapses the four-photon coincidence state onto the double-singlet state $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with amplitude controlled by the projective cross-ratio of the four qubit states: $P = 0$ if and only if $\cot^2\gamma = \CR(\phi_1,\phi_2,\phi_3,\phi_4)$. Explicitly, for $\cos\gamma = 3/5$, $\sin\gamma = 4/5$ and linear polarization slopes $r = (0, 4, 1, -3)$, all six pairwise overlaps satisfy $0 < |\braket{\phi_a}{\phi_b}|^2 < 1$, yet $P(U, J) = 0$ identically while $P_{\mathrm{cl}}(U) = 337/2500 = 0.1348 > 0$. Perturbing $\ket{\phi_1} \propto (1, t)$ gives $P(t) = 441\,t^2 / [53125(1+t^2)] > 0$ for every $t \neq 0$, refuting Assertion~2 as well, and making any single pair of photons identical strictly \emph{increases} $P$ from $0$ to a positive value (an \emph{pairwise-identification probability increase}).
   \item \textbf{Complete $(N, d)$ Phase Diagram, Complex Cross-Ratios, and Mixed States:} A minimal $5$-port unitary dilation realizes $P = 0$ for arbitrary non-coplanar Bloch-sphere quadruples, direct sums and an irreducible $2m$-photon $m$-singlet orthogonal family realize non-classical zeros for every $(N, d)$ with $N \ge 4$ and $2 \le d \le N - 2$, and spectral decomposition yields an exact mixed-state characterization.
 \end{enumerate}
 All proofs are elementary and self-contained; the core algebraic identities, corank-$1$ contradiction, $16$-component double-singlet collapse, and rational witness are additionally certified in Lean~4 and verified independently in Python/SymPy.
@@ -91,8 +91,8 @@ In this paper we settle Shchesnovich's zero-probability conjecture completely. F
 
 \begin{itemize}
   \item \textbf{Necessary condition (Proposition~\ref{prop:per_zero}):} For all $N \ge 2$ and all output configurations $\vec{m}$, any pure-state zero $P(A, \vec{\phi}; \vec{m}) = 0$ implies $\per(A) = 0$.
-  \item \textbf{Universal Corank-$1$ Impossibility (Theorem~\ref{thm:corank1} and Corollary~\ref{cor:n3}):} For every $N \ge 3$, every $M \ge N$, every unitary $U \in U(M)$, and every single-photon or bunched output $\vec{m}$, if $\kappa \le 1$ and the photons are pairwise distinguishable, then $P(\vec{m}) = 0$ if and only if $P_{\mathrm{cl}}(\vec{m}) = 0$. In particular, Shchesnovich's conjecture holds unconditionally for all $N \le 3$ without any assumption on zero entries or output bunching.
-  \item \textbf{Exact $4$-Photon Refutation via Double-Singlet Collapse (Theorems~\ref{thm:double_singlet} and~\ref{thm:witness}):} At the sharp threshold $N = 4$, $d = 2$ ($\kappa = 2$), a three-beamsplitter $4 \times 4$ orthogonal interferometer $U(\gamma) \in O(4)$ collapses the coincidence state onto $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with vanishing condition $\cot^2\gamma = \CR(\phi_1, \phi_2, \phi_3, \phi_4)$. Every four-tuple of pairwise distinguishable qubit states lying on a circle of the Bloch sphere (in particular, any four distinct linear polarizations) achieves $P = 0$ with $P_{\mathrm{cl}} \ge 1/8 > 0$, refuting both Assertion~1 and Assertion~2 and exhibiting an \emph{anti-HOM paradox} in which making any pair of photons identical destroys the zero.
+  \item \textbf{Corank-$1$ Impossibility (Theorem~\ref{thm:corank1} and Corollary~\ref{cor:n3}):} For every $N \ge 3$, every $M \ge N$, every unitary $U \in U(M)$, and every single-photon or bunched output $\vec{m}$, if $\kappa \le 1$ and the photons are pairwise distinguishable, then $P(\vec{m}) = 0$ if and only if $P_{\mathrm{cl}}(\vec{m}) = 0$. In particular, Shchesnovich's conjecture holds unconditionally for all $N \le 3$ without any assumption on zero entries or output bunching.
+  \item \textbf{Exact $4$-Photon Refutation via Double-Singlet Collapse (Theorems~\ref{thm:double_singlet} and~\ref{thm:witness}):} At the sharp threshold $N = 4$, $d = 2$ ($\kappa = 2$), a three-beamsplitter $4 \times 4$ orthogonal interferometer $U(\gamma) \in O(4)$ collapses the coincidence state onto $\ket{\Psi^-}_{12} \otimes \ket{\Psi^-}_{34}$ with vanishing condition $\cot^2\gamma = \CR(\phi_1, \phi_2, \phi_3, \phi_4)$. Every four-tuple of pairwise distinguishable qubit states lying on a circle of the Bloch sphere (in particular, any four distinct linear polarizations) achieves $P = 0$ with $P_{\mathrm{cl}} \ge 1/8 > 0$, refuting both Assertion~1 and Assertion~2 and exhibiting an \emph{pairwise-identification probability increase} in which making any pair of photons identical destroys the zero.
   \item \textbf{Complex Cross-Ratios, General $(N, d)$, and Mixed States (Theorems~\ref{thm:5port} and~\ref{thm:all_nd}, Proposition~\ref{prop:mixed}):} Arbitrary non-coplanar Bloch-sphere quadruples achieve $P = 0$ in a minimal $5$-port unitary $U_5 \in U(5)$; every pair $(N, d)$ with $N \ge 4$ and $2 \le d \le N - 2$ ($\kappa \ge 2$) admits an exact $N$-port orthogonal counterexample (including an irreducible $2m$-photon $m$-singlet orthogonal family for all even $N = 2m \ge 4$); and mixed-state zeros are characterized exactly via support tuples.
 \end{itemize}
 
@@ -114,9 +114,9 @@ $2 \le d \le N - 2$ ($N \ge 4$) & $\ge 2$ & \textbf{Yes} (exact $U \in O(N)$) & 
 \end{tabular}
 \end{table}
 
-\section{Necessary Condition and Universal Corank-\texorpdfstring{$1$}{1} Impossibility}
+\section{Necessary Condition and Corank-\texorpdfstring{$1$}{1} Impossibility}
 
-We first record a short universal obstruction valid for every photon number and every output occupancy pattern.
+We first record a general obstruction valid for every photon number and every output occupancy pattern.
 
 \begin{proposition}[Hyperplane-Avoidance Necessary Condition]\label{prop:per_zero}
 Let $N \ge 2$, let $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$ be arbitrary nonzero pure internal states, and let $A \in \C^{N \times N}$ be the scattering submatrix of any output configuration $\vec{m}$. If $P(\vec{m}) = 0$, then $\per(A) = 0$ (i.e., the completely indistinguishable amplitude vanishes as well).
@@ -138,7 +138,7 @@ We next note a basic structural invariance: for any invertible linear operator $
 \end{equation}
 This linear invariance eliminates all metric/overlap parameters in the corank-$1$ regime and yields a short, completely general proof of impossibility.
 
-\begin{theorem}[Universal Corank-$1$ Impossibility]\label{thm:corank1}
+\begin{theorem}[Corank-$1$ Impossibility]\label{thm:corank1}
 Let $N \ge 3$, let $\ket{\phi_1}, \dots, \ket{\phi_N} \in \Hilb_{\mathrm{int}}$ be pure internal states with internal rank $d = \dim\operatorname{span}\{\ket{\phi_1}, \dots, \ket{\phi_N}\} = N - 1$ (corank $\kappa = 1$) such that no two states are collinear ($|\braket{\phi_a}{\phi_b}| < 1$ for all $1 \le a < b \le N$). Let $U \in U(M)$ ($M \ge N$) be an arbitrary unitary matrix and $\vec{m} = (m_1, \dots, m_M)$ be any output configuration ($\sum_\ell m_\ell = N$, single-photon or bunched). Then
 \[
 P(\vec{m}) = 0 \iff P_{\mathrm{cl}}(\vec{m}) = 0.
@@ -217,8 +217,8 @@ Taking the linear combination $a_{1,N}\cdot(\text{second}) - a_{0,N}\cdot(\text{
 contradicting $a_{2,N}, a_{1,1}, a_{0,N} \neq 0$ in $\C$.
 \end{proof}
 
-\begin{corollary}[Unconditional Resolution for $N \le 3$]\label{cor:n3}
-Shchesnovich's zero-probability conjecture holds unconditionally for all $N \le 3$ pure-state photons, all unitary networks $U \in U(M)$, all zero-entry patterns, and all single-photon or bunched output configurations $\vec{m}$.
+\begin{corollary}[Proof for $N \le 3$]\label{cor:n3}
+Shchesnovich's zero-probability conjecture holds for all $N \le 3$ pure-state photons, all unitary networks $U \in U(M)$, all zero-entry patterns, and all single-photon or bunched output configurations $\vec{m}$.
 \end{corollary}
 
 \begin{proof}
@@ -376,7 +376,7 @@ For Item~4, setting $\ket{\phi_j} = \ket{\phi_i}$ in~\eqref{eq:U_gamma_psi} eith
 
 \begin{table}[t]
 \centering
-\caption{Anti-HOM paradox for the $4$-photon orthogonal witness in Theorem~\ref{thm:witness}: starting from $P = 0$ with four pairwise distinguishable photons, forcing \emph{any} pair $(i, j)$ to become completely indistinguishable ($\ket{\phi_j} \mapsto \ket{\phi_i}$) destroys the zero and strictly raises the coincidence probability.}
+\caption{Pairwise-identification sensitivity for the $4$-photon orthogonal witness in Theorem~\ref{thm:witness}: starting from $P = 0$ with four pairwise distinguishable photons, forcing \emph{any} pair $(i, j)$ to become completely indistinguishable ($\ket{\phi_j} \mapsto \ket{\phi_i}$) destroys the zero and strictly raises the coincidence probability.}
 \label{tab:antihom}
 \vspace{0.4em}
 \begin{tabular}{@{}cccc@{}}
@@ -395,7 +395,7 @@ $(3, 4)$ & $\ket{\phi_4} \mapsto \ket{\phi_3}$ & $144 / 10625$ & $0.013553$ \\
 \end{table}
 
 \begin{remark}[Why $\CR(\phi_1, \phi_2, \phi_3, \phi_4) \neq 1$ Prevents Trivial Indistinguishability]
-For four pairwise distinct points on $\mathbb{CP}^1$, the projective cross-ratio never equals $0$, $1$, or $\infty$. In particular, $\cot^2\gamma = \CR \neq 1$ ensures $\gamma \neq \pi/4$, which is precisely why $\cos^2\gamma - \sin^2\gamma = \cos(2\gamma) \neq 0$ and why the Anti-HOM paradox holds universally across all six pairs for every $4$-tuple with positive real cross-ratio. Note also that $\per(U(\gamma)) = 0$ identically (in agreement with Proposition~\ref{prop:per_zero}), yet the zero at~\eqref{eq:witness_states} is genuinely driven by four-photon partial coherence: every two-photon identification produces $P > 0$, and every continuous shift of the overlaps immediately lifts $P$ away from zero.
+For four pairwise distinct points on $\mathbb{CP}^1$, the projective cross-ratio never equals $0$, $1$, or $\infty$. In particular, $\cot^2\gamma = \CR \neq 1$ ensures $\gamma \neq \pi/4$, which is precisely why $\cos^2\gamma - \sin^2\gamma = \cos(2\gamma) \neq 0$ and why the pairwise-identification probability increase holds universally across all six pairs for every $4$-tuple with positive real cross-ratio. Note also that $\per(U(\gamma)) = 0$ identically (in agreement with Proposition~\ref{prop:per_zero}), yet the zero at~\eqref{eq:witness_states} is genuinely driven by four-photon partial coherence: every two-photon identification produces $P > 0$, and every continuous shift of the overlaps immediately lifts $P$ away from zero.
 \end{remark}
 
 What if four qubit states do \emph{not} lie on a common circle of the Bloch sphere, so their cross-ratio $\chi = \CR(\phi_1, \phi_2, \phi_3, \phi_4) \in \C \setminus \R$ is strictly non-real? In the $4 \times 4$ matrix~\eqref{eq:matA}, columns~$2$ and~$4$ are automatically unit-norm and orthogonal to columns~$1$ and~$3$ once $a_2 = b_4 = 1/\sqrt{2}$, while columns~$1$ and~$3$ act inside the $2$-dimensional subspace spanned by $e_- = (-1, 1, 0, 0)^\top/\sqrt{2}$ and $e_+ = (0, 0, 1, 1)^\top/\sqrt{2}$ via the $2 \times 2$ mixing matrix
@@ -404,7 +404,7 @@ V = \sqrt{2}\begin{pmatrix} a_1 & a_3 \\ b_1 & b_3 \end{pmatrix}.
 \]
 Any $2 \times 2$ unitary $V \in U(2)$ satisfies $a_1^* a_3 + b_1^* b_3 = 0$, forcing $a_1 b_3 / (a_3 b_1) = -|b_3|^2 / |a_3|^2 < 0$ to be negative real. Hence a non-real cross-ratio cannot be realized by~\eqref{eq:matA} with $M = 4$ ports alone—but \emph{one single ancilla port} ($M = 5$) suffices for every $\chi \in \C \setminus \{0, 1\}$!
 
-\begin{theorem}[Universal $5$-Port Unitary Realization for Arbitrary Complex Cross-Ratios]\label{thm:5port}
+\begin{theorem}[$5$-Port Unitary Realization for Arbitrary Complex Cross-Ratios]\label{thm:5port}
 Let $\ket{\phi_1}, \dots, \ket{\phi_4} \in \C^2$ be \emph{any} four pairwise non-collinear qubit states on the Bloch sphere, with arbitrary cross-ratio $\chi = \CR(\phi_1, \phi_2, \phi_3, \phi_4) \in \C \setminus \{0, 1\}$. Then there exists an explicit $5 \times 5$ unitary interferometer $U_5 \in U(5)$ (one ancilla port) such that the four-photon coincidence event $\vec{m} = (1, 1, 1, 1, 0)$ satisfies $P(U_5, \vec{\phi}) = 0$ and $P_{\mathrm{cl}}(U_5) > 0$.
 \end{theorem}
 
@@ -491,7 +491,7 @@ vanishes on all of $\C^2$; evaluating at $\ket{\chi_1} = \ket{\phi_2}$ forces $\
 \section{Formal Verification and Experimental Remarks}
 
 \subsection{Machine-Checked Formalization and Independent Verification}
-All algebraic pillars of our resolution have been formally verified in pure Lean~4 (v4.36.0, zero external library dependencies, standard core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) in \texttt{lean/DoubleSingletRefutation.lean}, including:
+The main algebraic identities of our proof have been formally checked in pure Lean~4 (v4.36.0, zero external library dependencies, standard core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) in \texttt{lean/DoubleSingletRefutation.lean}, including:
 \begin{itemize}
   \item \texttt{corank1\_universal\_ring\_identity} and \texttt{corank1\_case3\_contradiction\_int} (the core algebraic contradiction of Theorem~\ref{thm:corank1} over arbitrary commutative rings and $\Z$);
   \item \texttt{n3\_bunched\_21\_impossibility} (polynomial refutation for $N = 3$ bunched output $(2, 1)$);
