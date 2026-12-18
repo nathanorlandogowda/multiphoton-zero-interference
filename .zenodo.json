@@ -1,6 +1,6 @@
 {
-  "title": "Destructive Interference of Pairwise Distinguishable Photons: Corank Dichotomy for Shchesnovich's Zero-Probability Conjecture",
-  "description": "Results on the zero-probability conjecture of V. S. Shchesnovich (Phys. Rev. A 91, 013844, 2015). The paper proves that the conjecture holds when the internal corank N - d is at most 1 (in particular for every N <= 3), and gives an explicit counterexample with N = 4 photons and internal dimension d = 2 (an exact rational witness), together with a five-port realisation and further constructions for larger N. This is a preprint and has not been peer reviewed. The Lean 4 files check only the parts listed in the README; the remaining arguments are proved in the paper and tested by computer. AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.",
+  "title": "Exact multiphoton zeros without identical photons: a corank dichotomy and Shchesnovich's conjecture",
+  "description": "Version 1.2 (audited and revised; submitted-version manuscript). On the zero-probability conjecture of V. S. Shchesnovich (Phys. Rev. A 91, 013844, 2015): the conjecture holds when the internal corank N - d is at most 1 (in particular for every N <= 3); an exact counterexample with N = 4 photons, no two identical, in internal dimension d = 2; the zeros of this network family form a single orbit of joint linear maps; constructions for larger N, tolerance and feasibility estimates. Every number in the paper is recomputed in exact arithmetic by paper/source/scripts/make_numbers.py, which writes the numbers.tex the manuscript reads; the Lean 4 file checks the statements listed in the paper. This is a preprint and has not been peer reviewed. Use of generative AI: Gemini Neon (Google; product name shown in its interface, no version number available) was used on 13-14 December 2026 for the original research, the first proofs, a first Lean 4 formalization, first verification code and a first draft. Claude Opus 5.5 (Anthropic) was used on 17-18 December 2026 to audit every proof, correct errors, write the exact verification programs, search the literature and rewrite the manuscript; Claude Sonnet 5.5 (Anthropic) acted as an additional reviewer. The author directed the work, checked and reviewed the correctness of the results, and takes full responsibility for the content. AI tools are not authors.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -11,7 +11,7 @@
     }
   ],
   "license": "MIT",
-  "version": "v1.1",
+  "version": "v1.2",
   "keywords": [
     "multiphoton interference",
     "partial distinguishability",

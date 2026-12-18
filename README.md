@@ -1,3 +1,15 @@
+## Version 1.2 (18 December 2026): audited and revised
+
+**Exact multiphoton zeros without identical photons: a corank dichotomy and Shchesnovich's conjecture**
+
+- `paper/` holds the revised manuscript (self-contained `.tex` and `.pdf`).
+- `paper/source/` holds the manuscript source, `numbers.tex` and the programs that recompute every number in the paper (`scripts/make_numbers.py`; run `python -I make_numbers.py` from `paper/source/scripts`).
+- The revision followed an independent audit and five rounds of referee-style review; earlier files (`code/`, older text) are kept for reference.
+
+**Use of generative AI.** Use of generative AI: Gemini Neon (Google; product name shown in its interface, no version number available) was used on 13-14 December 2026 for the original research, the first proofs, a first Lean 4 formalization, first verification code and a first draft. Claude Opus 5.5 (Anthropic) was used on 17-18 December 2026 to audit every proof, correct errors, write the exact verification programs, search the literature and rewrite the manuscript; Claude Sonnet 5.5 (Anthropic) acted as an additional reviewer. The author directed the work, checked and reviewed the correctness of the results, and takes full responsibility for the content. AI tools are not authors.
+
+---
+
 # Exact Destructive Interference of Pairwise Distinguishable Photons
 
 Preprint and verification repository by Nathan Orlando Gowda (Universitas Padjadjaran), addressing the zero-probability conjecture of V. S. Shchesnovich (*Phys. Rev. A* **91**, 013844, 2015) for multiphoton linear-optical scattering.

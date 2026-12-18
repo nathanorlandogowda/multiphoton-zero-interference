@@ -1,0 +1,57 @@
+== abs:%22pairwise%20distinguishable%22
+total ['10'] 
+2612.20382v1 | Exponential gaps and adaptivity--magic tradeoffs in distinguishing magic-free states
+2611.13632v2 | Herding with Multiple States
+2504.07856v4 | Dual-Difficulty Curriculum Learning for Direct Preference Optimization
+2501.12846v1 | On the learning power of Friedman-Stanley jumps
+2110.13124v2 | Quantum description of reality is epistemically incomplete
+2001.08125v1 | Interfering distinguishable photons
+1807.09630v1 | Compact Exotic Tetraquark Mesons in Large-$N_c$ QCD
+1609.09804v1 | Distinguishability and many-particle interference
+1301.0994v2 | Distinguishing Models by Formulas and the Number of Countable Models
+1008.2529v6 | Quantum f-divergences and error correction
+== abs:%22zero%20probability%22+AND+abs:distinguishab*
+total ['0'] <?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/s
+== abs:%22totally%20destructive%22+AND+abs:distinguishab*
+total ['0'] <?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/s
+== abs:Shchesnovich+AND+abs:conjecture
+total ['0'] <?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/s
+== abs:%22totally%20destructive%22+AND+abs:distinguishable
+total ['3']
+2102.10017v1 | Symmetry allows for distinguishability in totally destructive many-particle interference
+1801.07019v2 | Totally Destructive Interference for Permutation-Symmetric Many-Particle States
+1607.00836v2 | Many-body quantum interference on hypercubes
+== abs:%22destructive%20interference%22+AND+abs:%22partially%20distinguishable%22
+total ['4']
+2612.26884v1 | Reversal of Hong-Ou-Mandel Interference and Emergence of Coincidence Plateaus
+2409.15079v2 | Fourier analysis of many-body transition amplitudes and states
+2102.10017v1 | Symmetry allows for distinguishability in totally destructive many-particle interference
+1801.07019v2 | Totally Destructive Interference for Permutation-Symmetric Many-Particle States
+== abs:%22suppression%20law%22+AND+abs:distinguishability
+total ['9']
+2612.04308v1 | Entanglement-enhanced multimode boson bunching
+2611.20667v1 | Near-synchronous multiphoton quantum interference
+2607.03636v1 | From the Hong-Ou-Mandel Effect to Quantum Sensing: Interference of Nonclassical Light with Partial D
+2603.21540v2 | Resonance-Suppression Principle for Prethermalization beyond Periodic Driving
+2601.10289v1 | Exponential improvement in benchmarking multiphoton interference
+2404.14217v4 | General protocols for the efficient distillation of indistinguishable photons
+2212.09643v2 | Efficient validation of Boson Sampling from binned photon-number distributions
+1801.07019v2 | Totally Destructive Interference for Permutation-Symmetric Many-Particle States
+1607.00836v2 | Many-body quantum interference on hypercubes
+== abs:%22zero%20probability%22+AND+abs:photons+AND+abs:indistinguishability
+total ['0']
+2611.20667v1 | Near-synchronous multiphoton quantum interference 
+  Nonclassical multiphoton interference is an important resource for optical quantum information processing, and its output statistics depend on the distinguishability of the input photons. In this paper, using time delay as a tunable parameter, we theoretically analyze the interference behavior of independent pure-state single photons with identical Gaussian spectral envelopes under near-synchronous conditions. Using the immanant representation of the single-photon internal-state overlap matrix to express the weights of the exchange-symmetry components, we determine the leading asymptotic behavior and approximation error of each weight, and characterize the weight suppression laws when different groups of photons become synchronized on different scales. Given the local identity classes of the delay functions and the vanishing orders of pairwise delay differences, the vanishing orders of t 
+
+2612.04308v1 | Entanglement-enhanced multimode boson bunching 
+  Boson bunching is a paradigmatic signature of quantum interference and is typically maximal when photons are indistinguishable in all internal degrees of freedom. This is exemplified by the seminal Hong-Ou-Mandel experiment, in which two identical photons always exit a balanced beam splitter in the same mode. Accordingly, in multiphoton experiments, the probability that all photons exit an interferometer within a given subset of modes has been viewed as a potential experimental witness of indistinguishability, which may be suited for validating large-scale quantum interferometry experiments. Whether such a multimode bunching probability may indeed be always maximal for a product state of fully indistinguishable photons (compared with other - separable or entangled - states) is linked to the permanent-on-top conjecture for positive-semidefinite matrices, which was disproved in 2016. As a  
+
+2612.26884v1 | Reversal of Hong-Ou-Mandel Interference and Emergence of Coincidence Plateaus 
+  When two indistinguishable single photons independently impinge on a balanced linear beam splitter, destructive interference exactly suppresses coincidence events, giving rise to the celebrated Hong-Ou-Mandel (HOM) dip, a hallmark of the bosonic nature of light quanta. We show that this behavior is dramatically altered when the beam-splitting element itself is nonlinear at the quantum level. Considering a distributed beam splitter formed by two coupled waveguides with self-Kerr interactions, we develop a quantum theory of two-photon interference during propagation and derive a non perturbative closed-form expression for the coincidence probability. Our analytical framework accommodates arbitrary input wavepacket spectra and finite temporal delays between the incident photons, thereby accounting for partial distinguishability. Remarkably, photon-photon interactions can reverse the convent 
+
+2601.10289v1 | Exponential improvement in benchmarking multiphoton interference 
+  Several photonic quantum technologies rely on the ability to generate multiple indistinguishable photons. Benchmarking the level of indistinguishability of these photons is essential for scalability. The Hong-Ou-Mandel dip provides a benchmark for the indistinguishability between two photons, and extending this test to the multi-photon setting has so far resulted in a protocol that computes the genuine n-photon indistinguishability (GI). However, this protocol has a sample complexity that increases exponentially with the number of input photons for an estimation of GI up to a given additive error. To address this problem, we introduce new theorems that strengthen our understanding of the relationship between distinguishability and the suppression laws of the quantum Fourier transform interferometer (QFT). Building on this, we propose a protocol using the QFT for benchmarking GI that achi 
+

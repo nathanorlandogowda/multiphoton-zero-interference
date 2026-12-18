@@ -1,0 +1,20 @@
+A: witness P = 0, P_cl = 337/2500  CR = 9/16
+A: P(t) = 441/53125 t^2/(1+t^2)
+A2: joint GL(2): slopes ['0', '8', '2', '-6'] CR 9/16 P = 0, |J12|^2 = 1/65
+A2d: two-photon joint change: slopes ['0', '4', '8/5', '-24'] CR 9/16 P = 0
+A: Table 2 {(1, 2): '144/3125', (1, 3): '882/53125', (1, 4): '162/10625', (2, 3): '7938/903125', (2, 4): '882/180625', (3, 4): '144/10625'}
+A: groupings {(1, 1): '0', (1, 2): '28/25', (2, 1): '36/25', (2, 2): '0'} weights -9/16 7/16
+B: 5-port chi = -I  P = 0.0  P_cl = 3/4 - sqrt(2)/2 = 0.042893218813452476
+C: N=6 P = 0 (vector and Gram), P_cl = 51337/941192  alpha = 876/343  P(t) coeff = 47961/500008250  min ident (6, 2) 729/294122500
+D: seed alpha = 84/25 | general_m_check.py: all True
+m=3 eps=1/10: Q orthogonal True, entrywise nonzero True (min|Q|=0.0660), alpha!=0 True, x1=-0.065774, slopes distinct True, no orthogonal pair True, brute-force Psi == 0: True
+m=3 eps=1/100: Q orthogonal True, entrywise nonzero True (min|Q|=0.0043), alpha!=0 True, x1=-0.139257, slopes distinct True, no orthogonal pair True, brute-force Psi == 0: True
+m=4 eps=1/10: Q orthogonal True, entrywise nonzero True (min|Q|=0.0577), alpha!=0 True, x1=2.086388, slopes distinct True, no orthogonal pair True, brute-force Psi == 0: True
+m=4 eps=1/100: Q orthogonal True, entrywise nonzero True (min|Q|=0.0042), alpha!=0 True, x1=-0.136197, slopes distinct True, no orthogonal pair True, brute-force Psi == 0: True
+m=5 eps=1/10: Q orthogonal True, entrywise nonzero True (min|Q|=0.0500), alpha!=0 True, x1=5.538723, slopes distinct True, no orthogonal pair True
+m=5 eps=1/100: Q orthogonal True, entrywise nonzero True (min|Q|=0.0042), alpha!=0 True, x1=-0.134110, slopes distinct True, no orthogonal pair True
+E1: Gram formula, complex states: vector 0.0314369788994347 formula 0.0314369788994347 (transposed J: 0.03788851425360387 )
+E2: P/P_cl = 0.061581427823354865 sin^2(delta); P(eta) = 12834/53125 eta + O(eta^2), P/P_cl = 1.7921452260429394 eta
+E3: per photon P_k^pol/P_cl = ['1764/28645', '612/1685', '7056/28645', '720/5729']  P_k^t/P_cl = ['11268/28645', '612/1685', '26064/28645', '720/5729']
+A: pair-identification ratios P/P_cl: {(1, 2): 0.3418, (1, 3): 0.1232, (1, 4): 0.1131, (2, 3): 0.0652, (2, 4): 0.0362, (3, 4): 0.1005}
+E4: V=0.99: floor 0.008970618686380173 signal 0.3450270244128659 counts 79 | V=0.90: floor 0.09059887741032553 signal 0.3764317042785677 counts 143
